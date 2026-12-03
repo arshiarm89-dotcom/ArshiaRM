@@ -57,6 +57,12 @@ body.locked #cross{display:block}
 .keys.touch,.rot{display:none}
 .rot{margin:0 0 14px;padding:8px 12px;border-radius:10px;background:#2a251d;color:var(--gold);font-size:14px}
 #snd{position:fixed;top:12px;right:16px;width:48px;height:48px;padding:0;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;z-index:3}
+#volp{position:fixed;top:68px;right:16px;width:min(280px,calc(100% - 32px));padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--gold);z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#volp .vrow{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
+#volp b{color:var(--gold);font-size:18px}
+#vol{width:100%;accent-color:#C9A45C;height:32px;margin:0;cursor:pointer}
+#volp .vrow2{display:flex;gap:8px;margin-top:8px}#volp .vrow2 button{flex:1;min-height:44px;font-size:15px;padding:0 10px}
+#volp .vtip{margin:8px 0 0;font-size:13px;color:var(--mut)}
 #snd .off{display:none}#snd[aria-pressed="true"] .on{display:none}#snd[aria-pressed="true"] .off{display:block}
 #np{position:fixed;top:66px;left:50%;transform:translate(-50%,-6px);display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;color:var(--mut);white-space:nowrap;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s,transform .5s}
 #np.show{opacity:1;transform:translate(-50%,0)}#np b{color:var(--ink);font-weight:700}
@@ -128,7 +134,13 @@ body{touch-action:none}
 <canvas id="mini" width="336" height="336" aria-hidden="true"></canvas>
 <div id="hint">Esc برای توقف</div>
 <div id="by2" dir="ltr">Created By ArshiaRM</div>
-<button id="snd" type="button" aria-pressed="false" aria-label="قطع صدا" title="قطع و وصل صدا (M)">
+<div id="volp" role="dialog" aria-label="صدای موزه" hidden>
+  <div class="vrow"><span>صدای موزه</span><b id="volv">۸۰٪</b></div>
+  <input id="vol" type="range" dir="ltr" min="0" max="100" step="5" value="80" aria-label="بلندی صدا">
+  <div class="vrow2"><button id="volm" type="button" class="alt">بی‌صدا</button><button id="volx" type="button">بستن</button></div>
+  <p class="vtip">کلید M باز و بسته میشه · ← کم · → زیاد</p>
+</div>
+<button id="snd" type="button" aria-pressed="false" aria-label="صدای موزه" title="صدای موزه (M)">
   <svg class="on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
   <svg class="off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
 </button>
@@ -164,7 +176,7 @@ body{touch-action:none}
       <li><kbd>ماوس</kbd><span>نگاه کردن به اطراف</span></li>
       <li><kbd>Shift</kbd><span>تندتر راه رفتن</span></li>
       <li><kbd>کلیک</kbd><span>دیدن اطلاعات قاب، ویترین یا تابلو</span></li>
-      <li><kbd>M</kbd><span>قطع و وصل آهنگ تالارها</span></li>
+      <li><kbd>M</kbd><span>کم و زیاد کردن صدا</span></li>
       <li><kbd>Esc</kbd><span>توقف</span></li>
     </ul>
     <ul class="keys touch">
@@ -453,6 +465,7 @@ const MUSIC = {
   comm: { src: 'music/comm.mp3', t: 'Molchat Doma', by: '' },
   pahlavi: { src: 'music/pahlavi.mp3', t: 'ای ایران ای مرز پرگهر', by: 'غلامحسین بنان' },
   eu: { src: 'music/eu.mp3', t: 'Parade', by: 'Susumu Hirasawa' },
+  arab: { src: 'music/arab.mp3', t: 'خدا، سوریه و بشار', by: 'رامی کازور' },
   /* the courtyard plays a shuffled list, one song after another */
   atrium: { list: [
     { src: 'music/atrium1.mp3', t: 'سوغاتی', by: 'هایده' },
@@ -510,7 +523,19 @@ const POS = {}, CELLS = {};
 G.forEach((row, r) => row.forEach((k, c) => { if (!k) return; (CELLS[k] = CELLS[k] || []).push({ c, r }); if (k !== 'atrium' && !POS[k]) POS[k] = { c, r }; }));
 const cellCenter = (c, r) => ({ x: (c - 1.5) * S, z: (r - 1.5) * S });
 const center = k => { const cs = CELLS[k]; return { x: cs.reduce((a, q) => a + (q.c - 1.5) * S, 0) / cs.length, z: cs.reduce((a, q) => a + (q.r - 1.5) * S, 0) / cs.length }; };
-const musicKey = k => k === 'bank' ? 'pahlavi' : k;
+const musicKey = k => k === 'bank' ? 'pahlavi' : k === 'cafe' ? 'atrium' : k;
+/* each hall's board shows a map of that government's land */
+const MAPS = {
+  qajar: [['#C9A45C', 'ایران امروز'], ['#7A6846', 'قفقاز؛ در جنگ با روسیه از دست رفت (۱۸۱۳ و ۱۸۲۸)']],
+  pahlavi: [['#C9A45C', 'ایران در دوره‌ی پهلوی (۱۳۰۴ تا ۱۳۵۷)']],
+  ir: [['#C9A45C', 'ایران (از ۱۳۵۷ تا امروز)']],
+  arab: [['#9CC8E8', '۲۲ کشور عضو اتحادیه‌ی عرب'], ['star', 'وسیله‌هایی که از اون کشور داری']],
+  afg: [['#9CC8E8', 'افغانستان']],
+  comm: [['#C82824', 'هنوز کمونیستی'], ['#E88C78', 'کمونیستی در دوره‌ی جنگ سرد'], ['star', 'وسیله‌هایی که از اون کشور داری']],
+  usa: [['#D2703F', 'ایالات متحده‌ی آمریکا']],
+  eu: [['#D2703F', 'کشورهای اروپایی (و ترکیه)'], ['star', 'وسیله‌هایی که از اون کشور داری']],
+  china: [['#D2703F', 'چین']]
+};
 const roomTitle = k => (HALLS.includes(k) ? 'تالار ' : '') + R[k].name;
 
 /* ---------- 2D drawing helpers ---------- */
@@ -525,6 +550,14 @@ const wrap = (x, s, cx, y, maxW, lh) => {
   for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
   if (line) lines.push(line);
   lines.forEach((l, i) => x.fillText(l, cx, y + i * lh));
+};
+const wrapN = (x, s, cx, y, maxW, lh) => {
+  const words = s.split(' '); const lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
+  lines.forEach((l, i) => x.fillText(l, cx, y + i * lh));
+  return lines.length;
 };
 const circ = (x, cx, cy, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); };
 const poly = (x, pts, col, stroke, lw) => {
@@ -1366,15 +1399,37 @@ const main = async () => {
     });
     }
     const p = center(k);
-    const bt = tex(1024, 576, (x, w, h) => {
-      x.fillStyle = '#1C1914'; x.fillRect(0, 0, w, h); x.fillStyle = wg.col; x.fillRect(0, 0, w, 96);
-      txt(x, (wg.name ? wg.name + ' · ' : '') + 'تالار ' + fa(R[k].n), 44, 800, '#14120E', w / 2, 50);
-      txt(x, R[k].name, R[k].name.length > 9 ? 92 : 112, 800, '#F2EAD8', w / 2, 212);
-      x.font = `400 38px ${FF}`; x.fillStyle = '#C4B9A2'; wrap(x, R[k].d, w / 2, 310, w - 160, 52);
-      txt(x, R[k].s, 34, 700, wg.col, w / 2, 434);
-      txt(x, itemCount(k) ? `${fa(itemCount(k))} وسیله توی این تالار` : 'قاب‌ها و ویترین‌ها منتظر وسیله‌هاتن', 30, 500, '#C4B9A2', w / 2, h - 52);
+    const leg = MAPS[k], MB = { x: 36, y: 124, w: 600, h: 470 };
+    const bt = tex(1280, 720, (x, w, h) => {
+      x.fillStyle = '#1C1914'; x.fillRect(0, 0, w, h); x.fillStyle = wg.col; x.fillRect(0, 0, w, 100);
+      txt(x, (wg.name ? wg.name + ' · ' : '') + 'تالار ' + fa(R[k].n), 48, 800, '#14120E', w / 2, 52);
+      const cx = leg ? 960 : w / 2, tw = leg ? 560 : w - 220;
+      txt(x, R[k].name, R[k].name.length > 9 ? (leg ? 76 : 104) : (leg ? 104 : 128), 800, '#F2EAD8', cx, 228);
+      x.font = `400 ${leg ? 34 : 44}px ${FF}`; x.fillStyle = '#C4B9A2'; const n1 = wrapN(x, R[k].d, cx, 330, tw, leg ? 48 : 58);
+      x.font = `700 ${leg ? 31 : 38}px ${FF}`; x.fillStyle = wg.col; wrapN(x, R[k].s, cx, 330 + n1 * (leg ? 48 : 58) + 46, tw, 44);
+      txt(x, itemCount(k) ? `${fa(itemCount(k))} وسیله توی این تالار` : 'قاب‌ها و ویترین‌ها منتظر وسیله‌هاتن', 32, 500, '#C4B9A2', cx, h - 56);
+      if (leg) {
+        // legend under the map, one entry per line
+        x.font = `600 24px ${FF}`; x.textBaseline = 'middle'; x.direction = 'rtl'; x.textAlign = 'right';
+        leg.forEach(([col, label], i) => {
+          const y = MB.y + MB.h + 28 + i * 34, rx = MB.x + MB.w;
+          if (col === 'star') { x.fillStyle = '#FFF4D6'; poly(x, starPts(rx - 12, y, 12, 5, 5, -Math.PI / 2), '#FFF4D6'); }
+          else { x.fillStyle = col; x.fillRect(rx - 24, y - 11, 24, 22); }
+          x.fillStyle = '#E8DFCB'; x.fillText(label, rx - 36, y + 1);
+        });
+      }
       x.strokeStyle = wg.col; x.lineWidth = 8; x.strokeRect(4, 4, w - 8, h - 8);
     });
+    if (leg) {
+      const im = new Image();
+      im.onload = () => {
+        const c = bt.image.getContext('2d'), s = Math.min(MB.w / im.width, MB.h / im.height), dw = im.width * s, dh = im.height * s;
+        c.drawImage(im, MB.x + (MB.w - dw) / 2, MB.y + (MB.h - dh) / 2, dw, dh);
+        c.strokeStyle = wg.col; c.lineWidth = 3; c.strokeRect(MB.x + (MB.w - dw) / 2, MB.y + (MB.h - dh) / 2, dw, dh);
+        bt.needsUpdate = true;
+      };
+      im.src = 'items/maps/' + k + '.webp';
+    }
     const ry = faceRot[R[k].face], bm = basic(bt), along = ry === 0 || ry === Math.PI;
     addBox(0.08, 1.2, 0.08, p.x, 0.6, p.z, trimMat);
     addBox(along ? 2.7 : 0.06, 1.55, along ? 0.06 : 2.7, p.x, 1.95, p.z, frameM);
@@ -1736,7 +1791,7 @@ const main = async () => {
   let muted = false, playing = null, npTimer = 0;
   try { muted = localStorage.getItem('museum-muted') === '1'; } catch (e) { /* no storage */ }
   const sndBtn = $('#snd');
-  const drawMute = () => { sndBtn.setAttribute('aria-pressed', String(muted)); sndBtn.setAttribute('aria-label', muted ? 'وصل صدا' : 'قطع صدا'); };
+  const drawMute = () => { sndBtn.setAttribute('aria-pressed', String(muted)); };
   drawMute();
   const unlock = () => {
     for (const d of decks) {
@@ -1777,13 +1832,45 @@ const main = async () => {
     try { localStorage.setItem('museum-muted', muted ? '1' : '0'); } catch (e) { /* no storage */ }
     const d = decks.find(x => x.target > 0); if (d && !muted) { tryPlay(d); showNP(d.track); }
   };
-  sndBtn.addEventListener('click', toggleMute);
+  /* volume: M (or the speaker button) opens a slider */
+  let vol = 0.8;
+  try { const v = parseFloat(localStorage.getItem('museum-vol')); if (v >= 0 && v <= 1) vol = v; } catch (e) { /* no storage */ }
+  const volEl = $('#vol'), volp = $('#volp');
+  if (TOUCH) volp.querySelector('.vtip').hidden = true;
+  const drawVol = () => {
+    volEl.value = Math.round(vol * 100); $('#volv').textContent = fa(Math.round(vol * 100)) + '٪';
+    $('#volm').textContent = muted ? 'صدا روشن' : 'بی‌صدا';
+    sndBtn.setAttribute('aria-pressed', String(muted || vol === 0));
+  };
+  const setVol = v => {
+    vol = Math.max(0, Math.min(1, Math.round(v * 20) / 20));
+    try { localStorage.setItem('museum-vol', String(vol)); } catch (e) { /* no storage */ }
+    if (muted && vol > 0) toggleMute();
+    drawVol();
+  };
+  const openVol = () => {
+    unlock(); uiOpen = true; for (const k in K) K[k] = false;
+    if (locked) document.exitPointerLock();
+    drawVol(); volp.hidden = false; if (!TOUCH) setTimeout(() => volEl.focus(), 0);
+  };
+  const closeVol = byEsc => { if (volp.hidden) return; volp.hidden = true; uiOpen = false; volEl.blur(); resume(byEsc); };
+  sndBtn.addEventListener('click', () => (volp.hidden ? openVol() : closeVol(false)));
+  drawVol();
+  volEl.addEventListener('input', () => setVol(volEl.value / 100));
+  $('#volm').addEventListener('click', () => { toggleMute(); drawVol(); });
+  $('#volx').addEventListener('click', () => closeVol(false));
+  addEventListener('keydown', e => {
+    if (volp.hidden) return;
+    if (e.code === 'KeyM' || e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeVol(e.code === 'Escape'); return; }
+    const step = { ArrowRight: 0.05, ArrowUp: 0.05, Equal: 0.05, NumpadAdd: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05, Minus: -0.05, NumpadSubtract: -0.05 }[e.code];
+    if (step) { e.preventDefault(); setVol(vol + step); }
+  }, true);
   document.addEventListener('visibilitychange', () => {
     for (const d of decks) { if (document.hidden) d.a.pause(); else if (d.target > 0 && d.key) tryPlay(d); }
   });
   const mixMusic = dt => {
     for (const d of decks) {
-      const goal = d.target * (muted ? 0 : 0.8), step = dt / 1.4;
+      const goal = d.target * (muted ? 0 : vol), step = dt / 1.4;
       d.v = Math.max(0, Math.min(1, d.v + Math.max(-step, Math.min(step, goal - d.v))));
       d.a.volume = d.v;
       if (d.v === 0 && d.target === 0 && d.key && !d.a.paused) d.a.pause();
@@ -1860,6 +1947,7 @@ const main = async () => {
       sub = it.c + (it.y ? '، ' + it.y : '');
     } else if (s.kind === 'board') {
       const where = HALLS.includes(k) ? 'تالار' : 'بخش', mu = MUSIC[musicKey(k)];
+      if (MAPS[k]) imgs = [['items/maps/' + k + '.webp', 'نقشه: ' + MAPS[k].filter(l => l[0] !== 'star').map(l => l[1]).join('، ')]];
       title = roomTitle(k); lines = [R[k].d + '.', R[k].a, empties(k) ? (itemCount(k) ? `${fa(itemCount(k))} وسیله و ` : '') + `${fa(empties(k))} جای خالی توی این ${where} هست.` : `${fa(itemCount(k))} وسیله توی این ${where} هست.`];
       if (mu) lines.push(`آهنگ این ${where}: ${mu.t}${mu.by ? ' (' + mu.by + ')' : ''}`);
     } else if (s.kind === 'featured') {
@@ -1872,7 +1960,7 @@ const main = async () => {
     $('#pt').textContent = title;
     $('#pw').textContent = sub || W[R[k].wing].name || R[k].name; $('#pw').style.color = W[R[k].wing].col;
     $('#pimg').replaceChildren(...imgs.map(([src, cap]) => {
-      const fg = document.createElement('figure'); if (IT[s.id] && !IT[s.id].coin && IT[s.id].ar > 1.2) fg.className = 'wide';
+      const fg = document.createElement('figure'); if ((IT[s.id] && !IT[s.id].coin && IT[s.id].ar > 1.2) || s.kind === 'board') fg.className = 'wide';
       const im = document.createElement('img'); im.src = src; im.alt = title + ' (' + cap + ')'; im.loading = 'lazy';
       const fc = document.createElement('figcaption'); fc.textContent = cap; fg.append(im, fc); return fg;
     }));
@@ -1890,7 +1978,7 @@ const main = async () => {
   addEventListener('keydown', e => {
     if (uiOpen || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
     if (e.code === 'Escape' && panelOpen) { closeInfo(); return; }
-    if (e.code === 'KeyM' && !e.repeat) { toggleMute(); return; }
+    if (e.code === 'KeyM' && !e.repeat) { openVol(); return; }
     if ((e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'KeyT') && mpOnline && active && !panelOpen && !e.repeat) { e.preventDefault(); openChat(); return; }
     const k = KEYS[e.code];
     if (k && active && !panelOpen) { K[k] = true; e.preventDefault(); }
