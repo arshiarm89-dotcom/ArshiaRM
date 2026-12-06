@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	version       = "1.1"
+	version       = "1.2"
 	maxPerRoom    = 40
 	maxTotal      = 500
 	maxPerIP      = 8
@@ -51,6 +51,7 @@ type player struct {
 	lastTok time.Time
 	posN    int
 	posWin  time.Time
+	guide   bool
 }
 
 type room struct {
@@ -84,7 +85,7 @@ func (r *room) broadcast(b []byte, except int) {
 }
 
 func (p *player) info() map[string]interface{} {
-	return map[string]interface{}{"id": p.id, "name": p.name, "color": p.color, "x": round2(p.x), "z": round2(p.z), "y": round2(p.y)}
+	return map[string]interface{}{"id": p.id, "name": p.name, "color": p.color, "x": round2(p.x), "z": round2(p.z), "y": round2(p.y), "g": p.guide}
 }
 
 /* ---------------- cleaning what people type ---------------- */
@@ -156,6 +157,8 @@ type inMsg struct {
 	X    *float64 `json:"x"`
 	Z    *float64 `json:"z"`
 	Y    *float64 `json:"y"`
+	On   *bool    `json:"on"`
+	Spot *int     `json:"spot"`
 }
 
 func clientIP(r *http.Request) string {
@@ -269,6 +272,30 @@ func serveWS(w http.ResponseWriter, r *http.Request) {
 				me.room.broadcast(mustJSON(map[string]interface{}{"t": "chat", "id": me.id, "name": me.name, "color": me.color, "text": text}), -1)
 			} else {
 				me.c.SendText(mustJSON(map[string]string{"t": "err", "code": "slow"}))
+			}
+			H.mu.Unlock()
+		case "guide": // become (or stop being) the tour guide that others can follow
+			if me == nil || m.On == nil {
+				continue
+			}
+			H.mu.Lock()
+			if me.guide != *m.On {
+				me.guide = *m.On
+				me.room.broadcast(mustJSON(map[string]interface{}{"t": "guide", "id": me.id, "on": me.guide}), -1)
+				log.Printf("guide: %q %v", me.name, me.guide)
+			}
+			H.mu.Unlock()
+		case "show": // the tour guide shows everyone the item they opened
+			if me == nil || m.Spot == nil || *m.Spot < 0 || *m.Spot > 100000 {
+				continue
+			}
+			H.mu.Lock()
+			now := time.Now()
+			me.tokens = math.Min(chatBurst, me.tokens+now.Sub(me.lastTok).Seconds()*chatPerSecond)
+			me.lastTok = now
+			if me.guide && me.tokens >= 1 {
+				me.tokens--
+				me.room.broadcast(mustJSON(map[string]interface{}{"t": "show", "id": me.id, "spot": *m.Spot}), me.id)
 			}
 			H.mu.Unlock()
 		}
@@ -437,6 +464,8 @@ func main() {
 	mux.HandleFunc("/ws", serveWS)
 	mux.HandleFunc("/status", statusJSON)
 	mux.HandleFunc("/server", statusPage)
+	GB = openGuestbook(dir)
+	mux.HandleFunc("/guestbook", serveGuestbook)
 	if st, err := os.Stat(filepath.Join(*site, "index.html")); err == nil && !st.IsDir() {
 		mux.Handle("/", siteHandler(*site))
 		log.Printf("museum website: serving %s", *site)

@@ -86,7 +86,7 @@ body{touch-action:none}
 .ver{margin:12px 0 0;color:var(--mut);font-size:12px;text-align:center}
 .hudb{position:fixed;top:12px;width:48px;height:48px;min-height:48px;padding:0;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;z-index:3}
 .hudb[hidden]{display:none}
-#mpb{right:72px}#chb{right:128px}
+#mpb{right:72px}#chb{right:240px}
 #mpb.on{border-color:var(--gold);color:var(--gold)}
 #mpn{position:absolute;top:-5px;left:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--gold);color:#14120E;font-size:12px;font-weight:800;line-height:22px;text-align:center}
 #mpn:empty{display:none}
@@ -124,6 +124,69 @@ body{touch-action:none}
 .alt{background:#2a251d;color:var(--ink);border:1px solid var(--line)}
 @media (pointer:coarse){#feed{top:66px;bottom:auto;left:14px;width:min(300px,38vw)}#chat{top:8px;bottom:auto}}
 .ver:empty{display:none}
+#catb{right:128px}#hunb{right:184px}
+#hunb.on{border-color:var(--gold);color:var(--gold)}
+#hunn{position:absolute;top:-5px;left:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--gold);color:#14120E;font-size:12px;font-weight:800;line-height:22px;text-align:center}
+#hunn:empty{display:none}
+.big .card{width:min(660px,100%);height:min(760px,100%);display:flex;flex-direction:column;overflow:hidden;padding:clamp(16px,3vw,28px)}
+.big .nhead{margin-bottom:6px}
+#catq{flex:none}
+#catseg{margin-top:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+#catseg button{flex:1 0 auto;min-height:40px;font-size:14px}
+#catn{margin:8px 0 0;color:var(--mut);font-size:14px}
+#catl,#gbl{flex:1;overflow:auto;list-style:none;margin:8px -4px 0;padding:0 4px;display:grid;gap:6px;align-content:start;min-height:80px}
+#catl button{width:100%;display:flex;align-items:center;gap:12px;padding:6px 10px;min-height:62px;background:#201C16;border:1px solid var(--line);color:var(--ink);text-align:right;font-weight:500;line-height:1.4;border-radius:12px}
+#catl button:hover,#catl button:focus-visible{border-color:var(--gold)}
+#catl img{flex:none;width:70px;height:50px;object-fit:contain;background:#14120E;border-radius:6px}
+#catl b{display:block;font-size:15px;font-weight:700}
+#catl small{display:block;color:var(--mut);font-size:13px}
+#catl .go{margin-right:auto;flex:none;color:var(--gold);font-size:13px;font-weight:700;padding-right:6px}
+#catl .empty{color:var(--mut);padding:18px 4px;text-align:center}
+#gbl li{padding:10px 14px;border-radius:12px;background:#201C16;border:1px solid var(--line)}
+#gbl li.empty{background:none;border:0;color:var(--mut);text-align:center}
+#gbl b{color:var(--gold);font-size:15px}
+#gbl small{color:var(--mut);font-size:12px;margin-right:8px}
+#gbl p{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
+#gbt{min-height:64px;height:64px;padding:10px 14px;resize:none;line-height:1.6;margin-top:10px}
+.gbrow{display:flex;gap:8px;margin-top:8px}.gbrow .fld{flex:1}.gbrow button{flex:none}
+#gbst{margin-top:6px}
+#hunt{position:fixed;top:12px;left:16px;display:flex;gap:10px;align-items:center;max-width:min(300px,calc(50% - 130px));min-height:0;padding:7px 12px 7px 7px;border-radius:16px;background:var(--panel);border:1px solid var(--gold);z-index:3;color:var(--ink);font:inherit;text-align:right;line-height:1.35}
+#hunt[hidden]{display:none}
+#hunt img{flex:none;width:62px;height:46px;object-fit:contain;border-radius:6px;background:#14120E}
+#hunt .ht{display:block;font-size:12px;color:var(--gold);font-weight:800}
+#hunt .hn{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hunt .hh{display:block;font-size:12px;color:var(--mut);font-weight:500}
+#hunt .hh:empty{display:none}
+@media (pointer:coarse){body.hunting #feed{top:118px}}
+#hdimg{display:block;width:100%;max-height:34vh;object-fit:contain;background:#14120E;border-radius:10px;margin:8px 0}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.stat span{flex:1 1 120px;padding:10px 12px;border-radius:12px;background:#201C16;border:1px solid var(--line);font-size:14px;color:var(--mut);text-align:center}
+.stat b{display:block;color:var(--gold);font-size:22px;font-weight:800}
+.hl{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#2a251d;color:var(--ink);font-size:15px}
+.hl:empty{display:none}
+#pimg img{cursor:zoom-in}
+#pz{width:100%;margin-top:6px;background:#2a251d;color:var(--ink);border:1px solid var(--gold)}
+#pz[hidden]{display:none}
+#zv{position:fixed;inset:0;z-index:8;background:#0b0a08;display:flex;flex-direction:column}
+#zv[hidden]{display:none}
+#zvs{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;perspective:1800px}
+#zvs.grab{cursor:grabbing}
+#zvf{position:absolute;inset:0;transform-style:preserve-3d}
+#zvf.turn{transition:transform .2s ease-in}
+#zvi{position:absolute;left:50%;top:50%;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+#zvt{position:absolute;top:10px;right:14px;left:14px;margin:0;font-weight:700;font-size:15px;color:var(--ink);text-align:center;pointer-events:none;text-shadow:0 1px 4px #000}
+#zvbar{flex:none;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:var(--panel);border-top:1px solid var(--line)}
+#zvbar button{min-height:46px;padding:0 16px;font-size:15px}
+#zvbar .alt{min-width:52px}
+#zvbar button[hidden]{display:none}
+.mpf{margin-right:auto;flex:none;min-height:36px;padding:0 12px;font-size:13px;border-radius:999px;background:#2a251d;color:var(--ink);border:1px solid var(--line)}
+.mpf[aria-pressed="true"]{background:var(--gold);color:#14120E;border-color:var(--gold)}
+#mplist li small{margin-right:0}
+#mplist .gtag{color:var(--gold);font-size:12px;font-weight:800}
+#mpguide{width:100%;margin-top:12px;background:#2a251d;color:var(--ink);border:1px solid var(--gold)}
+#mpguide[aria-pressed="true"]{background:var(--gold);color:#14120E}
+#mpguide[hidden]{display:none}
+@media (max-height:520px){.big.ov{padding:6px}.big .card{height:100%;padding:10px 14px;border-radius:14px}.big .nhead{margin-bottom:4px}.big .nhead h2{font-size:19px;margin:0}.big .xbtn{width:38px;height:38px;min-height:38px}#catq{min-height:40px}#catseg{margin-top:6px}#catseg button{min-height:36px}#catn{display:none}#catl{margin-top:6px}#catl button{min-height:54px;padding:4px 8px}#catl img{width:58px;height:42px}#gbinfo{display:none}#gbt{height:48px;min-height:48px;margin-top:6px}.gbrow .fld,.gbrow button{min-height:42px}#hd .card{padding:14px 18px}#hdimg{max-height:26vh}}
 </style>
 </head>
 <body>
@@ -150,6 +213,13 @@ body{touch-action:none}
 <button id="chb" class="hudb" type="button" aria-label="چت" title="چت (Enter)" hidden>
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/></svg>
 </button>
+<button id="catb" class="hudb" type="button" aria-label="فهرست و جستجوی وسیله‌ها" title="فهرست وسیله‌ها (F)">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+</button>
+<button id="hunb" class="hudb" type="button" aria-label="بازی گنج‌یابی" title="گنج‌یابی (G)">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4M12 8v12M9 13h6"/></svg><span id="hunn"></span>
+</button>
+<button id="hunt" type="button" aria-label="گنج بعدی" hidden><img id="huni" alt=""><span><span class="ht" id="hunc"></span><span class="hn" id="hunname"></span><span class="hh" id="hunhint"></span></span></button>
 <div id="feed" aria-live="polite"></div>
 <form id="chat" hidden><input id="chi" class="fld" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="پیامت رو بنویس…" aria-label="پیام"><button type="submit">فرستادن</button></form>
 <div id="np" aria-live="polite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>در حال پخش: <b id="npt"></b></span></div>
@@ -159,6 +229,7 @@ body{touch-action:none}
   <p id="pw"></p>
   <div id="pl"></div>
   <div id="pimg"></div>
+  <button id="pz" type="button" hidden>دیدن از نزدیک و برگردوندن</button>
   <button id="pc" type="button">بستن</button>
 </div>
 
@@ -177,6 +248,8 @@ body{touch-action:none}
       <li><kbd>Shift</kbd><span>تندتر راه رفتن</span></li>
       <li><kbd>کلیک</kbd><span>دیدن اطلاعات قاب، ویترین یا تابلو</span></li>
       <li><kbd>M</kbd><span>کم و زیاد کردن صدا</span></li>
+      <li><kbd>F</kbd><span>فهرست و جستجوی وسیله‌ها (و رفتن جلوشون)</span></li>
+      <li><kbd>G</kbd><span>بازی گنج‌یابی</span></li>
       <li><kbd>Esc</kbd><span>توقف</span></li>
     </ul>
     <ul class="keys touch">
@@ -184,6 +257,8 @@ body{touch-action:none}
       <li><kbd>کشیدن</kbd><span>انگشتت رو روی صفحه بکش تا اطراف رو ببینی</span></li>
       <li><kbd>زدن</kbd><span>روی قاب، ویترین یا تابلو بزن تا اطلاعاتش باز بشه</span></li>
       <li><kbd>بلندگو</kbd><span>دکمه‌ی بالا سمت راست، آهنگ‌ها رو قطع و وصل می‌کنه</span></li>
+      <li><kbd>ذره‌بین</kbd><span>فهرست وسیله‌ها؛ روی هر کدوم بزنی، می‌ری جلوش</span></li>
+      <li><kbd>صندوقچه</kbd><span>بازی گنج‌یابی</span></li>
     </ul>
     <button id="go" type="button" disabled>در حال آماده‌سازی…</button>
     <button id="mpstart" type="button">بازدید آنلاین با دوستان</button>
@@ -213,6 +288,7 @@ body{touch-action:none}
       <p id="mproom" class="help"></p>
       <p id="mpcodebig" class="code" dir="ltr" hidden></p>
       <ul id="mplist"></ul>
+      <button id="mpguide" type="button" aria-pressed="false" hidden>راهنمای تور بشو (بقیه دنبالت بیان)</button>
       <div class="row2"><button id="mpleave" type="button" class="alt">خروج از بازدید آنلاین</button><button id="mpback" type="button">برگشت به موزه</button></div>
     </div>
     <p id="mpst" class="help" aria-live="polite"></p>
@@ -224,6 +300,74 @@ body{touch-action:none}
     <div class="nhead"><h2 id="nt"></h2><button id="nx" type="button" aria-label="بستن"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div id="nb"></div>
     <div id="nbtn"></div>
+  </div>
+</div>
+<div id="cat" class="ov big" role="dialog" aria-modal="true" aria-labelledby="catt" hidden>
+  <div class="card ncard">
+    <div class="nhead"><h2 id="catt">فهرست وسیله‌ها</h2><button id="catx" class="xbtn" type="button" aria-label="بستن"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <input id="catq" class="fld" type="search" autocomplete="off" enterkeyhint="search" placeholder="جستجو: اسم، کشور، سال یا تالار" aria-label="جستجو">
+    <div class="seg" id="catseg">
+      <button type="button" data-w="" aria-pressed="true">همه</button>
+      <button type="button" data-w="iran" aria-pressed="false">بال ایران</button>
+      <button type="button" data-w="reg" aria-pressed="false">بال منطقه</button>
+      <button type="button" data-w="world" aria-pressed="false">بال جهان</button>
+      <button type="button" data-w="pub" aria-pressed="false">حیاط و لابی</button>
+    </div>
+    <p id="catn" aria-live="polite"></p>
+    <ul id="catl"></ul>
+  </div>
+</div>
+
+<div id="gb" class="ov big" role="dialog" aria-modal="true" aria-labelledby="gbtt" hidden>
+  <div class="card ncard">
+    <div class="nhead"><h2 id="gbtt">دفتر یادبود</h2><button id="gbx" class="xbtn" type="button" aria-label="بستن"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="help" id="gbinfo" style="margin:0">پیام‌هایی که بازدیدکننده‌ها از همه جا گذاشتن. تو هم یه یادگاری بنویس.</p>
+    <ul id="gbl" aria-live="polite"></ul>
+    <textarea id="gbt" class="fld" maxlength="300" placeholder="پیامت برای موزه…" aria-label="پیام"></textarea>
+    <div class="gbrow"><input id="gbn" class="fld" maxlength="20" autocomplete="nickname" placeholder="اسمت" aria-label="اسمت"><button id="gbs" type="button">ثبت پیام</button></div>
+    <p id="gbst" class="help" aria-live="polite"></p>
+  </div>
+</div>
+
+<div id="hd" class="ov" role="dialog" aria-modal="true" aria-labelledby="hdt" hidden>
+  <div class="card ncard">
+    <div class="nhead"><h2 id="hdt">گنج‌یابی</h2><button id="hdx" class="xbtn" type="button" aria-label="بستن"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="hdstart">
+      <p class="sub" style="margin:0">چند تا وسیله‌ی تصادفی از کل موزه انتخاب میشه. عکسشون رو بالای صفحه می‌بینی؛ باید توی تالارها پیداشون کنی و روشون کلیک کنی. هر چی زودتر، بهتر!</p>
+      <p class="lbl">چند تا گنج؟</p>
+      <div class="seg" id="hdseg">
+        <button type="button" data-n="3" aria-pressed="false">۳ تا (سریع)</button>
+        <button type="button" data-n="5" aria-pressed="true">۵ تا</button>
+        <button type="button" data-n="10" aria-pressed="false">۱۰ تا (سخت)</button>
+      </div>
+      <p id="hdbest" class="help"></p>
+      <button id="hdgo" type="button" class="wide">شروع بازی</button>
+    </div>
+    <div id="hdrun" hidden>
+      <p id="hdnum" class="help" style="margin:0"></p>
+      <img id="hdimg" alt="">
+      <p id="hdname" style="margin:0;font-weight:800;font-size:18px"></p>
+      <p id="hdh1" class="hl"></p>
+      <div class="stat"><span>زمان<b id="hdtime"></b></span><span>پیدا شده<b id="hdfound"></b></span></div>
+      <div class="row2"><button id="hdhint" type="button" class="alt">راهنما (۳۰+ ثانیه)</button><button id="hdskip" type="button" class="alt">رد شو (۶۰+ ثانیه)</button></div>
+      <div class="row2"><button id="hdquit" type="button" class="alt">تموم کردن بازی</button><button id="hdback" type="button">برو بگرد!</button></div>
+    </div>
+    <div id="hdend" hidden>
+      <p id="hdmsg" class="sub" style="margin:0"></p>
+      <div class="stat"><span>زمانت<b id="hdet"></b></span><span>پیدا کردی<b id="hdef"></b></span><span>بهترین رکورد<b id="hdeb"></b></span></div>
+      <div class="row2"><button id="hdagain" type="button" class="alt">یه دور دیگه</button><button id="hdclose" type="button">برگشت به موزه</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="zv" role="dialog" aria-modal="true" aria-label="دیدن از نزدیک" hidden>
+  <div id="zvs"><div id="zvf"><img id="zvi" alt=""></div><p id="zvt"></p></div>
+  <div id="zvbar">
+    <button id="zvflip" type="button">برگردون (پشت و رو)</button>
+    <button id="zvin" type="button" class="alt" aria-label="بزرگ‌تر">+</button>
+    <button id="zvout" type="button" class="alt" aria-label="کوچیک‌تر">−</button>
+    <button id="zvfit" type="button" class="alt">اندازه‌ی اول</button>
+    <button id="zvx" type="button" class="alt">بستن</button>
   </div>
 </div>
 <div id="toast" aria-live="polite" hidden></div>
@@ -375,7 +519,7 @@ const R = {
   usa:     { n: 9, name: 'آمریکا',        wing: 'world', face: 'N', d: 'وسیله‌های آمریکا، به ترتیب زمان', s: 'ستون‌های نئوکلاسیک و سنتوری', a: 'معماری نئوکلاسیک آمریکا: ستون‌های سفید، سنتوری بالای قاب‌ها، سقف چهارخانه و پنجره‌ی قوسی.' },
   eu:      { n: 10, name: 'اروپا',         wing: 'world', face: 'N', d: 'همه‌ی کشورهای اروپایی؛ هر کشور یه گوشه‌ی جدا', s: 'فانتزی تاریک: چوب سیاه، طاق گوتیک و شمع', a: 'حال‌وهوای فانتزی تاریک: دیوار، کف و سقف از چوب سیاه و کهنه، تیرهای سنگین چوبی، طاق‌های تیزه‌دار گوتیک با مخمل زرشکی، پنجره‌ی گل‌سرخی با شیشه‌های رنگی، چلچراغ آهنی و شمع‌هایی که سوسو می‌زنن. آلمان گوشه‌ی شمال‌غربی و دیوار شمالی، بریتانیا گوشه‌ی شمال‌شرقی، ترکیه گوشه‌ی جنوب‌شرقی، و روسیه و فنلاند گوشه‌ی جنوب‌غربی. تمبرهای آلمانی توی ویترین زیر پنجره‌ی گل‌سرخی‌ان، و دو مدال بدل (فیک) هیتلر توی ویترین گوشه‌ی شمال‌غربی، با برچسب قرمز «فیک».' },
   china:   { n: 11, name: 'چین',           wing: 'world', face: 'N', d: 'وسیله‌های چین، به ترتیب زمان', s: 'ستون‌های سرخ، تیرهای نقاشی‌شده و فانوس', a: 'معماری سنتی چین: دیوار و ستون‌های لاکی سرخ، تیرهای نقاشی‌شده‌ی آبی و سبز، سقف چهارخانه‌ی رنگی، پنجره‌ی مشبک چوبی با پنجره‌ی ماه و فانوس‌های سرخ. بیشتر وسیله‌های این تالار کوپن غذان: چین از دهه‌ی ۱۹۵۰ تا اوایل دهه‌ی ۱۹۹۰ برنج و آرد و روغن رو سهمیه‌بندی می‌کرد و بدون کوپن، حتی با پول هم نمی‌شد این‌ها رو خرید.' },
-  fresh:   { n: 12, name: 'تازه‌ها',       wing: 'pub',   face: 'W', d: 'وسیله‌های تازه، یا اونایی که هنوز معلوم نیست مال کدوم حکومتن', s: 'گالری ساده و روشن', a: 'یه گالری ساده و روشن، برای وسیله‌هایی که هنوز جاشون معلوم نیست.' },
+  fresh:   { n: 12, name: 'خط زمان',       wing: 'pub',   face: 'W', d: 'همه‌ی وسیله‌هایی که سالشون معلومه، از قدیمی‌ترین تا جدیدترین', s: 'سال‌ها میلادی‌ان؛ از دیوار شمالی شروع کن و از راست به چپ برو', a: 'اینجا وسیله‌های همه‌ی تالارها کنار هم و به ترتیب سال چیده شدن، از سکه‌ی قاجاری حدود ۱۸۷۵ تا اسکناس‌های سوری ۲۰۲۱. این‌جوری می‌بینی هم‌زمان با هر اتفاق توی ایران، توی چین و شوروی و اروپا چه پولی دست مردم بود. روی هر وسیله کلیک کنی، اطلاعاتش باز میشه؛ از فهرست وسیله‌ها هم می‌تونی بری سراغ جای اصلیش.' },
   cinema:  { n: 0,  name: 'سالن نمایش',    wing: 'pub' },
   cafe:    { n: 0,  name: 'کافه',          wing: 'pub' },
   bank:    { n: 4,  name: 'بانک ملی',      wing: 'iran',  d: 'همه‌ی اسکناس‌ها و سکه‌های دوره‌ی پهلوی، توی ویترین‌ها', s: 'مرمر، چوب گردو و برنج', a: 'بخشی از تالار پهلوی که از یه دروازه‌ی سنگی با آرم قدیمی بانک ملی ایران واردش میشی. بانک ملی ایران سال ۱۳۰۷ تأسیس شد. اسکناس‌ها روی دیوار روبه‌رو، رو و پشتشون؛ سکه‌ها توی میزهای شیشه‌ای، هر دو طرفشون؛ و دو سکه‌ی یادبود توی ویترین گرد وسط.' }
@@ -560,11 +704,25 @@ const GCOLS = Math.max(...G.map(row => row.length));
 const cellAt = (c, r) => (r < 0 || r >= G.length || c < 0 || c >= G[r].length) ? null : G[r][c];
 const hasDoor = (a, b) => !!a && !!b && DOORS.has([a, b].sort().join('|'));
 const neighbor = (c, r, dir) => dir === 'N' ? cellAt(c, r - 1) : dir === 'S' ? cellAt(c, r + 1) : dir === 'W' ? cellAt(c - 1, r) : cellAt(c + 1, r);
+const neighborOf = (k, dir) => { const { c, r } = CELLS[k][0]; return neighbor(c, r, dir); };
 const POS = {}, CELLS = {};
 G.forEach((row, r) => row.forEach((k, c) => { if (!k) return; (CELLS[k] = CELLS[k] || []).push({ c, r }); if (k !== 'atrium' && !POS[k]) POS[k] = { c, r }; }));
 const cellCenter = (c, r) => ({ x: (c - 1.5) * S, z: (r - 1.5) * S });
 const center = k => { const cs = CELLS[k]; return { x: cs.reduce((a, q) => a + (q.c - 1.5) * S, 0) / cs.length, z: cs.reduce((a, q) => a + (q.r - 1.5) * S, 0) / cs.length }; };
-const musicKey = k => k === 'bank' ? 'pahlavi' : k === 'cafe' ? 'atrium' : k;
+const musicKey = k => k === 'bank' ? 'pahlavi' : (k === 'cafe' || k === 'fresh') ? 'atrium' : k;
+/* the timeline hall: every item whose year is known (Gregorian; ~ = about) */
+const TL = [
+  ['qj_100d', 1875, 1], ['de_100m_1908', 1908], ['de_1000m_1910', 1910], ['ru_40r_1917', 1917], ['de_st_hitler1938', 1938], ['de_st_hitler1939', 1939],
+  ['uk_3d_1952', 1952], ['de_st_monalisa', 1952], ['cn_5fen_1953', 1953], ['r3_1961', 1961], ['r5_1961', 1961], ['r10_1961', 1961], ['r50_1961', 1961],
+  ['us_st_kennedy', 1964], ['uk_6d_1965', 1965], ['ruble1967', 1967], ['c10r', 1969], ['de_st_gandhi', 1969], ['ruble1970', 1970], ['math1350', 1971],
+  ['c_mrs51', 1972], ['c20_asian', 1974], ['c20_fao2', 1975], ['c_iq10', 1975], ['n100_2535', 1976], ['c20_2535', 1976], ['de_1dm_1977', 1977], ['de_2pf_1977', 1977],
+  ['cp_hunan_1jin78', 1978], ['cp_hunan_5jin78', 1978], ['cp_hlj_1jin78', 1978], ['cp_hlj_5jin78', 1978], ['cn_1jiao_1980', 1980], ['cp_gz_10jin80', 1980],
+  ['c_iq500', 1982], ['uk_1p_1988', 1988], ['us_25c_1989', 1989], ['cp_shashi_15kg89', 1989], ['tr_1000l_1990', 1990],
+  ['r10_1991', 1991], ['r100_1991', 1991], ['r200_1991', 1991], ['sy5', 1991], ['c_sy1', 1991], ['r1000', 1992], ['de_1pf_1992', 1992], ['c_bh10', 1992], ['cp_zjk_1000g92', 1992],
+  ['ru_1000r_1993', 1993], ['af_10000', 1993], ['cp_benxi_rice94', 1994], ['iq250', 1995], ['cp_benxi_rice95', 1995], ['cp_benxi_oil95', 1995], ['cp_benxi_flour96', 1996], ['cp_benxi_grain96', 1996],
+  ['ru_1r_1998', 1998], ['cn_1yuan_1999', 1999], ['us_5c_2000', 2000], ['fi_50c_2000', 2000], ['us_5c_2011', 2011], ['us_10c_2012', 2012], ['iq1000', 2013],
+  ['c_ae25', 2018], ['sy2000', 2018], ['iq500', 2018], ['sy5000', 2019], ['sy50', 2021], ['sy100', 2021], ['sy200', 2021]
+].filter(([id]) => IT[id]);
 /* each hall's board shows a map of that government's land */
 const MAPS = {
   qajar: [['#C9A45C', 'ایران امروز'], ['#7A6846', 'قفقاز؛ در جنگ با روسیه از دست رفت (۱۸۱۳ و ۱۸۲۸)']],
@@ -1094,7 +1252,8 @@ const main = async () => {
   /* ---- scene helpers ---- */
   const boxes = [], blockers = [], pickables = [], spots = [], bills = [], spinners = [];
   const loader = new THREE.TextureLoader();
-  const itemMat = src => { const t = loader.load(small(src)); t.anisotropy = maxAniso; return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.5 }); };
+  const matCache = {};
+  const itemMat = src => matCache[src] || (matCache[src] = (() => { const t = loader.load(small(src)); t.anisotropy = maxAniso; return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.5 }); })());
   const matBoard = C(0xebe4d4), velvet = C(0x3a2020);
   const mesh = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); scene.add(m); return m; };
   const addBox = (w, h, d, x, y, z, mat, solid) => {
@@ -1368,6 +1527,7 @@ const main = async () => {
     const frameM = C(st.frame);
     const nc = niche(st.niche), fy = st.niche === 'step' ? 1.93 : (st.niche === 'flat' || st.niche === 'pediment') ? 2.0 : 2.05;
     let n = 0, ci = 0;
+    const keepEmpty = k === 'ir', timeline = k === 'fresh';
     for (const { c, r } of CELLS[k]) {
     const p = cellCenter(c, r);
     const winDir = st.win ? ['N', 'E', 'S', 'W'].find(d => neighbor(c, r, d) === null) : null;
@@ -1375,7 +1535,7 @@ const main = async () => {
       const nb = neighbor(c, r, dir); if (nb === k) continue;
       const door = hasDoor(k, nb);
       const offs = door || dir === winDir ? [-3.6, 3.6] : [-3.6, 0, 3.6];
-      for (const o of offs) {
+      for (const o of timeline ? [] : offs) {
         const g = wallGroup(p, dir, o, 0), num = ++n, held = ITEMS[k] && ITEMS[k].frames[num];
         gAdd(g, new THREE.Mesh(nc.fill, st.fillM), 0, NICHE_BASE, 0.024);
         gAdd(g, new THREE.Mesh(nc.ring, st.ringM), 0, NICHE_BASE, 0.026);
@@ -1403,7 +1563,7 @@ const main = async () => {
             }
             addSpot(mesh, { room: k, kind: 'item', id });
           });
-        } else {
+        } else if (keepEmpty) {
           gAdd(g, new THREE.Mesh(frameGeo, frameM), 0, fy, 0.1);
           const pic = gAdd(g, new THREE.Mesh(picGeo, phMat), 0, fy, 0.145);
           addSpot(pic, { room: k, kind: 'frame', num });
@@ -1421,6 +1581,7 @@ const main = async () => {
 
     [[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6]].forEach(([dx, dz]) => {
       const i = ci++;
+      if (!keepEmpty && !(ITEMS[k] && ITEMS[k].cases[i])) return;   // no empty cases
       addBox(0.9, 1, 0.9, p.x + dx, 0.5, p.z + dz, st.caseM || baseMat, true);
       const glass = addBox(0.8, 0.8, 0.8, p.x + dx, 1.4, p.z + dz, glassMat);
       const cid0 = ITEMS[k] && ITEMS[k].cases[i];
@@ -1457,7 +1618,7 @@ const main = async () => {
       txt(x, R[k].name, R[k].name.length > 9 ? (leg ? 76 : 104) : (leg ? 104 : 128), 800, '#F2EAD8', cx, 228);
       x.font = `400 ${leg ? 34 : 44}px ${FF}`; x.fillStyle = '#C4B9A2'; const n1 = wrapN(x, R[k].d, cx, 330, tw, leg ? 48 : 58);
       x.font = `700 ${leg ? 31 : 38}px ${FF}`; x.fillStyle = wg.col; wrapN(x, R[k].s, cx, 330 + n1 * (leg ? 48 : 58) + 46, tw, 44);
-      txt(x, itemCount(k) ? `${fa(itemCount(k))} وسیله توی این تالار` : 'قاب‌ها و ویترین‌ها منتظر وسیله‌هاتن', 32, 500, '#C4B9A2', cx, h - 56);
+      txt(x, k === 'fresh' ? `${fa(TL.length)} وسیله روی خط زمان` : itemCount(k) ? `${fa(itemCount(k))} وسیله توی این تالار` : 'قاب‌ها و ویترین‌ها منتظر وسیله‌هاتن', 32, 500, '#C4B9A2', cx, h - 56);
       if (leg) {
         // legend under the map, one entry per line
         x.font = `600 24px ${FF}`; x.textBaseline = 'middle'; x.direction = 'rtl'; x.textAlign = 'right';
@@ -1647,6 +1808,54 @@ const main = async () => {
       solid(px, pz, 0.3);
     }
     EXTRA.beams(Cf);
+  }
+
+  /* ---- the timeline hall: a band of years around the walls, items above and below it ---- */
+  {
+    const Fp = center('fresh'), segs = [];
+    for (const dir of ['N', 'W', 'S', 'E']) {   // anticlockwise, each wall read right to left
+      const door = hasDoor('fresh', neighborOf('fresh', dir));
+      const g = wallGroup(Fp, dir, 0, 0);
+      if (door) { segs.push({ g, dir, a0: 5.35, a1: 1.95 }); segs.push({ g, dir, a0: -1.95, a1: -5.35 }); }
+      else segs.push({ g, dir, a0: 5.35, a1: -5.35 });
+    }
+    const L = segs.reduce((t, sg) => t + sg.a0 - sg.a1, 0), step = L / TL.length, BAND = 1.92;
+    const bandM = C(0x2b2620), lineM = PH(null, { color: 0xc9a45c, shininess: 80 }), plateM = C(0xe4ded2);
+    for (const sg of segs) {
+      const w = sg.a0 - sg.a1, mid = (sg.a0 + sg.a1) / 2;
+      gAdd(sg.g, new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.24, 0.05), bandM), mid, BAND, 0.03);
+      gAdd(sg.g, new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.025, 0.06), lineM), mid, BAND + 0.12, 0.035);
+      gAdd(sg.g, new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.025, 0.06), lineM), mid, BAND - 0.12, 0.035);
+    }
+    const yearTex = {}, yt = (y, approx) => yearTex[y] || (yearTex[y] = basic(tex(256, 96, (x, w, h) => { x.fillStyle = '#2b2620'; x.fillRect(0, 0, w, h); txt(x, (approx ? '~' : '') + fa(y), 58, 800, '#E7C982', w / 2, h / 2 + 3); })));
+    let prevYear = null;
+    const wallSpan = {};
+    TL.forEach(([id, year, approx], i) => {
+      let d = (i + 0.5) * step, sg = segs[0];
+      for (const s2 of segs) { const w = s2.a0 - s2.a1; if (d <= w) { sg = s2; break; } d -= w; }
+      const a = sg.a0 - d, it = IT[id], up = i % 2 === 0;
+      (wallSpan[sg.dir] = wallSpan[sg.dir] || []).push(year);
+      let geo, w, h;
+      if (it.coin) { const r = 0.2 * (it.cs || 1); geo = new THREE.CircleGeometry(r, 40); w = h = 2 * r; }
+      else { w = 0.8; h = w / it.ar; if (h > 0.56) { h = 0.56; w = h * it.ar; } geo = new THREE.PlaneGeometry(w, h); }
+      const cy = up ? BAND + 0.2 + 0.08 + h / 2 + 0.06 : BAND - 0.2 - 0.08 - h / 2 - 0.06;
+      gAdd(sg.g, new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, h + 0.08, 0.02), plateM), a, cy, 0.02);
+      const m = gAdd(sg.g, new THREE.Mesh(geo, itemMat(imgOf(id, 'f'))), a, cy, 0.035);
+      addSpot(m, { room: 'fresh', kind: 'item', id });
+      // a short stem from the band to the item
+      const sy = up ? BAND + 0.13 : BAND - 0.13, ey = up ? cy - h / 2 - 0.04 : cy + h / 2 + 0.04;
+      gAdd(sg.g, new THREE.Mesh(new THREE.BoxGeometry(0.02, Math.abs(ey - sy), 0.02), lineM), a, (sy + ey) / 2, 0.03);
+      if (year !== prevYear) gAdd(sg.g, new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.15), yt(year, approx)), a, BAND, 0.058);
+      prevYear = year;
+    });
+    // a heading on each wall with its span of years
+    for (const dir of ['N', 'W', 'S', 'E']) {
+      const ys = wallSpan[dir]; if (!ys) continue;
+      const head = dir === 'N' ? 'خط زمان · از اینجا شروع کن ←' : 'خط زمان ←';
+      const t = tex(1024, 200, (x, w, h) => { x.fillStyle = '#2b2620'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9a45c'; x.lineWidth = 6; x.strokeRect(5, 5, w - 10, h - 10); txt(x, head, 52, 800, '#F2EAD8', w / 2, 70); txt(x, 'از ' + fa(ys[0]) + ' تا ' + fa(ys[ys.length - 1]), 44, 700, '#E7C982', w / 2, 146); });
+      const g = wallGroup(Fp, dir, 0, 0), door = hasDoor('fresh', neighborOf('fresh', dir));
+      gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.51), basic(t)), 0, door ? 4.25 : 3.75, 0.04);
+    }
   }
 
   /* ---- Bank Melli section of the Pahlavi hall: notes in a wall cabinet, coins in desk cases, two medals in a round case ---- */
@@ -1864,7 +2073,7 @@ const main = async () => {
   const empties = k => spots.filter(s => s.room === k && (s.kind === 'frame' || s.kind === 'case')).length;
   const total = spots.filter(s => s.kind === 'frame' || s.kind === 'case').length;
   const placed = HALLS.reduce((a, k) => a + itemCount(k), 0) + itemCount('bank') + itemCount('atrium');
-  $('#sub').textContent = `سه بال: ایران، منطقه و جهان؛ ${fa(HALLS.length)} تالار، هر کدوم با معماری خودش. ${fa(placed)} وسیله سر جاشون هستن و ${fa(total)} جای خالی منتظر بقیه‌ی وسیله‌هاتن.`;
+  $('#sub').textContent = `سه بال: ایران، منطقه و جهان؛ ${fa(HALLS.length - 1)} تالار، هر کدوم با معماری خودش، به‌علاوه‌ی تالار خط زمان. ${fa(placed)} وسیله توی موزه‌ست.`;
 
   /* ---------- music: two decks so one hall's song fades into the next ---------- */
   const SILENT = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
@@ -1963,7 +2172,7 @@ const main = async () => {
   const K = {};
   const KEYS = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', KeyD: 'r', ArrowLeft: 'tl', ArrowRight: 'tr', ShiftLeft: 'run', ShiftRight: 'run' };
   let active = false, locked = false, drag = TOUCH, panelOpen = false, hover = -1, down = null;
-  let uiOpen = false, mpOnline = false;
+  let uiOpen = false, mpOnline = false, followName = '', PIMGS = [], PTITLE = '';
   const mouse = new THREE.Vector2(0, 0);
   const hit = (x, z) => {
     for (const b of boxes) {
@@ -1975,7 +2184,7 @@ const main = async () => {
   const look = (dx, dy, k) => { P.yaw -= dx * k; P.pitch = Math.max(-1.35, Math.min(1.35, P.pitch - dy * k)); };
 
   const hint = s => { $('#hint').textContent = s; };
-  const baseHint = () => hint((drag ? 'ماوس رو بکش تا اطراف رو ببینی؛ روی قاب‌ها و تابلوها کلیک کن' : 'Esc برای توقف') + (mpOnline && !TOUCH ? ' · Enter برای چت' : ''));
+  const baseHint = () => hint(followName ? `داری ${followName} رو دنبال می‌کنی · برای تموم کردن، خودت راه برو` : (drag ? 'ماوس رو بکش تا اطراف رو ببینی؛ روی قاب‌ها و تابلوها کلیک کن' : 'Esc برای توقف · F فهرست وسیله‌ها') + (mpOnline && !TOUCH ? ' · Enter برای چت' : ''));
   const showOverlay = cont => { $('#ov').hidden = false; $('#go').textContent = cont ? 'ادامه‌ی بازدید' : 'ورود به موزه'; $('#go').focus(); };
   const useDrag = () => { drag = true; active = true; $('#ov').hidden = true; baseHint(); cv.focus(); };
   const lock = () => {
@@ -2013,9 +2222,11 @@ const main = async () => {
     const ok = tries.find(([x, z]) => !hit(x, z)) || tries[0];
     P.x = ok[0]; P.z = ok[1]; baseHint();
   };
-  const openInfo = i => {
+  const openInfo = (i, fromGuide) => {
     const s = spots[i]; if (!s) return;
     if (s.kind === 'seat') { sit(s.seat); return; }
+    if (s.kind === 'guestbook') { openGB(); return; }
+    if (s.kind === 'item' && !fromGuide && huntCheck(s)) return;
     const k = s.room; let title = '', lines = [], imgs = [], sub = '';
     if (s.kind === 'frame' || s.kind === 'case') {
       title = 'جای خالی';
@@ -2033,15 +2244,17 @@ const main = async () => {
     } else if (s.kind === 'board') {
       const where = HALLS.includes(k) ? 'تالار' : 'بخش', mu = MUSIC[musicKey(k)];
       if (MAPS[k]) imgs = [['items/maps/' + k + '.webp', 'نقشه: ' + MAPS[k].filter(l => l[0] !== 'star').map(l => l[1]).join('، ')]];
-      title = roomTitle(k); lines = [R[k].d + '.', R[k].a, empties(k) ? (itemCount(k) ? `${fa(itemCount(k))} وسیله و ` : '') + `${fa(empties(k))} جای خالی توی این ${where} هست.` : `${fa(itemCount(k))} وسیله توی این ${where} هست.`];
+      title = roomTitle(k); lines = k === 'fresh' ? [R[k].d + '.', R[k].a, `${fa(TL.length)} وسیله روی خط زمان هست.`] : [R[k].d + '.', R[k].a, empties(k) ? (itemCount(k) ? `${fa(itemCount(k))} وسیله و ` : '') + `${fa(empties(k))} جای خالی توی این ${where} هست.` : `${fa(itemCount(k))} وسیله توی این ${where} هست.`];
       if (mu) lines.push(`آهنگ این ${where}: ${mu.t}${mu.by ? ' (' + mu.by + ')' : ''}`);
     } else if (s.kind === 'featured') {
       title = 'وسیله‌ی ویژه'; lines = ['وسط حوض حیاط مرکزی.', 'هر چند وقت یه وسیله‌ی خاص اینجا نمایش داده میشه.'];
-    } else if (s.kind === 'guestbook') {
-      title = 'دفتر یادبود'; lines = ['بازدیدکننده‌ها موقع رفتن اینجا پیام می‌ذارن. این بخش بعداً فعال میشه.'];
     } else {
       title = 'سالن نمایش'; lines = ['فیلم کوتاه معرفی موزه، و ویدیو یا انیمیشن وسیله‌ها اینجا پخش میشه.'];
     }
+    if (fromGuide) { const o = mp.others.get(mp.follow); if (o) lines.unshift('🧭 ' + o.name + ' (راهنمای تور) این رو نشونت داد.'); }
+    PIMGS = imgs; PTITLE = title;
+    $('#pz').hidden = !imgs.some(([src]) => !src.includes('/maps/'));
+    $('#pz').textContent = imgs.filter(([src]) => !src.includes('/maps/')).length > 1 ? 'دیدن از نزدیک و برگردوندن' : 'دیدن از نزدیک';
     $('#pt').textContent = title;
     $('#pw').textContent = sub || W[R[k].wing].name || R[k].name; $('#pw').style.color = W[R[k].wing].col;
     $('#pimg').replaceChildren(...imgs.map(([src, cap]) => {
@@ -2055,6 +2268,7 @@ const main = async () => {
     for (const key in K) K[key] = false;
     if (locked) document.exitPointerLock();
     $('#px').focus();
+    if (!fromGuide) guideShow(i);
   };
   const closeInfo = () => { panelOpen = false; $('#panel').hidden = true; if (!drag) lock(); else cv.focus(); };
   $('#pc').addEventListener('click', closeInfo);
@@ -2064,6 +2278,8 @@ const main = async () => {
     if (uiOpen || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
     if (e.code === 'Escape' && panelOpen) { closeInfo(); return; }
     if (e.code === 'KeyM' && !e.repeat) { openVol(); return; }
+    if (e.code === 'KeyF' && active && !panelOpen && !e.repeat) { e.preventDefault(); openCat(); return; }
+    if (e.code === 'KeyG' && active && !panelOpen && !e.repeat) { e.preventDefault(); openHunt(); return; }
     if ((e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'KeyT') && mpOnline && active && !panelOpen && !e.repeat) { e.preventDefault(); openChat(); return; }
     const k = KEYS[e.code];
     if (k && active && !panelOpen) { K[k] = true; e.preventDefault(); }
@@ -2121,7 +2337,7 @@ const main = async () => {
   /* ---------- visiting together online (phones and computers in the same museum) ---------- */
   const MPC = [0xC9A45C, 0x5C9BC9, 0xD9707C, 0x74C97A, 0xA77AD6, 0xE0955A, 0x5CC9B8, 0xD8CF63, 0x9AA3B0, 0xE07FB0];
   const hexc = c => '#' + c.toString(16).padStart(6, '0');
-  const mp = { ws: null, want: null, on: false, ever: false, tries: 0, timer: 0, id: 0, room: '', color: 0, sent: 0, last: '', mode: 'pub', others: new Map() };
+  const mp = { ws: null, want: null, on: false, ever: false, tries: 0, timer: 0, id: 0, room: '', color: 0, sent: 0, last: '', mode: 'pub', others: new Map(), follow: 0, guide: false, sv: '' };
   let CONFIG = {};
   if (window.fetch && location.protocol !== 'file:') fetch('config.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(c => { CONFIG = c || {}; }).catch(() => {});
   const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* no storage */ } } };
@@ -2177,7 +2393,7 @@ const main = async () => {
     const head = new THREE.Mesh(avHead, headMat); head.position.y = 1.36;
     const nose = new THREE.Mesh(avNose, mat); nose.position.set(0, 1.4, -0.16);
     const sh = new THREE.Mesh(avShadow, shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.015;
-    const tag = mpLabel([p.name], hexc(col)); tag.position.y = 1.66;
+    const tag = mpLabel([(p.g ? '🧭 راهنمای تور: ' : '') + p.name], hexc(col)); tag.position.y = 1.66;
     const sho = new THREE.Mesh(avShoulder, mat); sho.scale.set(1.12, 0.42, 0.78); sho.position.y = 1.1;
     g.add(body, head, nose, sh, sho, tag);
     for (const side of [-1, 1]) {
@@ -2187,7 +2403,7 @@ const main = async () => {
     }
     g.position.set(p.x, 0, p.z); g.rotation.y = p.y;
     scene.add(g);
-    mp.others.set(p.id, { id: p.id, name: p.name, color: p.color, mat, g, tag, bubble: null, bt: 0, tx: p.x, tz: p.z, ty: p.y });
+    mp.others.set(p.id, { id: p.id, name: p.name, color: p.color, mat, g, tag, bubble: null, bt: 0, tx: p.x, tz: p.z, ty: p.y, gd: !!p.g });
   };
   const removeOther = id => {
     const o = mp.others.get(id); if (!o) return;
@@ -2220,11 +2436,20 @@ const main = async () => {
     $('#mpform').hidden = !!mp.want; $('#mpon').hidden = !mp.want;
     $('#mproom').textContent = !mp.on ? '' : mp.room ? 'اتاق خصوصی. این کد رو برای دوستات بفرست تا بیان پیشت:' : 'توی اتاق عمومی هستی. هر کی اتاق عمومی رو انتخاب کنه، اینجا می‌بینیش.';
     $('#mpcodebig').hidden = !(mp.on && mp.room); $('#mpcodebig').textContent = fa(mp.room);
-    const li = (name, color, where) => {
+    const li = (name, color, where, o, gd) => {
       const el = document.createElement('li'), d = document.createElement('span'), nm = document.createElement('span'), sm = document.createElement('small');
-      d.className = 'dot'; d.style.background = hexc(MPC[color % MPC.length]); nm.textContent = name; sm.textContent = where; el.append(d, nm, sm); return el;
+      d.className = 'dot'; d.style.background = hexc(MPC[color % MPC.length]); nm.textContent = name; sm.textContent = where; el.append(d, nm);
+      if (gd) { const g = document.createElement('span'); g.className = 'gtag'; g.textContent = '🧭 راهنما'; el.append(g); }
+      el.append(sm);
+      if (o) {
+        const b = document.createElement('button'), on = mp.follow === o.id; b.type = 'button'; b.className = 'mpf'; b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? 'دنبالش می‌کنی ✓' : 'دنبال کن'; b.addEventListener('click', () => (on ? stopFollow() : startFollow(o.id))); el.append(b);
+      }
+      return el;
     };
-    $('#mplist').replaceChildren(...(mp.on ? [li(store.get('museum-name') + ' (خودت)', mp.color, placeOf(P.x, P.z))].concat([...mp.others.values()].map(o => li(o.name, o.color, placeOf(o.tx, o.tz)))) : []));
+    $('#mplist').replaceChildren(...(mp.on ? [li(store.get('museum-name') + ' (خودت)', mp.color, placeOf(P.x, P.z), null, mp.guide)].concat([...mp.others.values()].map(o => li(o.name, o.color, placeOf(o.tx, o.tz), o, o.gd))) : []));
+    $('#mpguide').hidden = !guideOK(); $('#mpguide').setAttribute('aria-pressed', String(mp.guide));
+    $('#mpguide').textContent = mp.guide ? 'راهنمای توری ✓ (بزن تا تموم بشه)' : 'راهنمای تور بشو (بقیه دنبالت بیان)';
     baseHint();
   };
   const help = { pub: 'همه‌ی کسایی که اتاق عمومی رو انتخاب کنن، همدیگه رو می‌بینن.', new: 'یه کد ساخته میشه. بفرستش برای دوستات تا فقط شما با هم باشید.', code: 'کدی که دوستت برات فرستاده رو بنویس.' };
@@ -2238,19 +2463,21 @@ const main = async () => {
   /* talking to the server */
   const onMsg = m => {
     if (m.t === 'welcome') {
-      mp.on = true; mp.ever = true; mp.tries = 0; mp.id = m.id; mp.color = m.color; mp.room = m.room || '';
+      mp.on = true; mp.ever = true; mp.tries = 0; mp.id = m.id; mp.color = m.color; mp.room = m.room || ''; mp.sv = m.server || ''; mp.guide = false; mp.follow = 0; followName = '';
       clearOthers(); (m.players || []).forEach(addOther); setSt('');
       post('', mp.room ? `وارد اتاق خصوصی ${fa(mp.room)} شدی.` : 'وارد اتاق عمومی شدی.', '', true);
       drawState();
     } else if (m.t === 'join') {
       addOther(m.p); if (m.p) post('', `${m.p.name} اومد توی موزه.`, '', true); drawState();
     } else if (m.t === 'leave') {
-      const o = mp.others.get(m.id); if (o) { post('', `${o.name} رفت.`, '', true); removeOther(m.id); drawState(); }
+      const o = mp.others.get(m.id); if (o) { post('', `${o.name} رفت.`, '', true); removeOther(m.id); if (mp.follow === m.id) stopFollow('کسی که دنبالش می‌کردی رفت؛ دنبال کردن تموم شد.'); drawState(); }
     } else if (m.t === 'ps') {
       for (const [id, x, z, y] of m.l || []) { const o = mp.others.get(id); if (o) { o.tx = x; o.tz = z; o.ty = y; } }
     } else if (m.t === 'chat') {
       post(m.id === mp.id ? 'خودت' : m.name, m.text, hexc(MPC[m.color % MPC.length]));
       if (m.id !== mp.id) say(m.id, m.text);
+    } else if (m.t === 'guide' || m.t === 'show') {
+      onGuideMsg(m);
     } else if (m.t === 'err') {
       if (m.code === 'full') { mp.want = null; setSt('این اتاق پره (۴۰ نفر). یه اتاق دیگه رو امتحان کن.'); drawState(); }
       else if (m.code === 'slow') post('', 'یه کم آروم‌تر پیام بده.', '', true);
@@ -2271,7 +2498,7 @@ const main = async () => {
     ws.onerror = () => {};
     ws.onclose = () => {
       if (mp.ws !== ws) return;
-      const was = mp.on; mp.ws = null; mp.on = false; clearOthers();
+      const was = mp.on; mp.ws = null; mp.on = false; mp.guide = false; mp.follow = 0; followName = ''; clearOthers();
       if (mp.want) {
         mp.tries++;
         if (!mp.ever && mp.tries >= 3) { mp.want = null; setSt('به سرور موزه وصل نشد. اینترنت رو چک کن و بعداً دوباره امتحان کن.'); }
@@ -2288,7 +2515,7 @@ const main = async () => {
     mp.want = null; clearTimeout(mp.timer);
     if (mp.ws) { const w = mp.ws; mp.ws = null; try { w.close(); } catch (e) { /* closed */ } }
     if (mp.on) post('', 'از بازدید آنلاین بیرون اومدی.', '', true);
-    mp.on = false; mp.room = ''; clearOthers(); setSt(''); drawState();
+    mp.on = false; mp.room = ''; mp.guide = false; mp.follow = 0; followName = ''; clearOthers(); setSt(''); drawState();
   };
   $('#mpjoin').addEventListener('click', () => {
     const name = $('#mpname').value.replace(/\s+/g, ' ').trim().slice(0, 20);
@@ -2374,6 +2601,407 @@ const main = async () => {
   };
   window.__mp = mp; mp.P = P;
 
+  /* ---------- a short message at the bottom of the screen ---------- */
+  let popT = 0;
+  const pop = (t, ms) => {
+    const el = $('#toast'); el.textContent = t; el.style.bottom = '64px'; el.hidden = false;
+    clearTimeout(popT); popT = setTimeout(() => { el.hidden = true; el.style.bottom = ''; popT = 0; }, ms || 3500);
+  };
+  const lri = t => '⁦' + t + '⁩';
+  const clock = sec => { sec = Math.max(0, Math.round(sec)); return fa(Math.floor(sec / 60)) + ':' + fa(String(sec % 60).padStart(2, '0')); };
+
+  /* the big windows (catalog, guestbook, treasure hunt) open and close the same way */
+  const openOv = (el, focusEl) => {
+    uiOpen = true; for (const k in K) K[k] = false;
+    if (locked) document.exitPointerLock();
+    if (panelOpen) { panelOpen = false; $('#panel').hidden = true; }
+    if (popT) { clearTimeout(popT); popT = 0; $('#toast').hidden = true; $('#toast').style.bottom = ''; }
+    el.hidden = false; if (!TOUCH && focusEl) setTimeout(() => focusEl.focus(), 0);
+  };
+  const closeOv = (el, byEsc) => { if (el.hidden) return; el.hidden = true; uiOpen = false; resume(byEsc); };
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    for (const id of ['#cat', '#gb', '#hd']) if (!$(id).hidden) { e.preventDefault(); closeOv($(id), true); return; }
+  });
+
+  /* ---------- go and stand in front of an item (used by the catalog) ---------- */
+  const wp = new THREE.Vector3(), wn = new THREE.Vector3(), eyeV = new THREE.Vector3(), dirV = new THREE.Vector3(), losRay = new THREE.Raycaster();
+  const itemPos = i => {
+    const m = pickables[i]; m.updateWorldMatrix(true, false);
+    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+    return wp.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);
+  };
+  const standAt = i => {
+    const m = pickables[i], room = spots[i].room; if (!m) return;
+    itemPos(i); m.getWorldDirection(wn); const nl = Math.hypot(wn.x, wn.z);
+    let best = null;
+    for (const sameRoom of [true, false]) {
+      for (const d of [2.1, 1.6, 2.7, 3.3]) for (let a = 0; a < 24; a++) {
+        const ang = a / 24 * Math.PI * 2, dx = Math.sin(ang), dz = Math.cos(ang), x = wp.x + dx * d, z = wp.z + dz * d;
+        if (hit(x, z) || (sameRoom && cellAt(Math.floor(x / S + 2), Math.floor(z / S + 2)) !== room)) continue;
+        eyeV.set(x, EYE, z); dirV.subVectors(wp, eyeV); const dist = dirV.length(); dirV.normalize();
+        losRay.set(eyeV, dirV); losRay.far = Math.max(0.1, dist - 0.2);
+        if (losRay.intersectObjects(blockers, false).length) continue;
+        const face = nl > 0.3 ? (dx * wn.x + dz * wn.z) / nl : 0, sc = face * 3 - Math.abs(d - 2.1);
+        if (!best || sc > best.sc) best = { x, z, sc };
+      }
+      if (best) break;
+    }
+    if (!best) best = { x: wp.x + (nl > 0.3 ? wn.x / nl : 0) * 2, z: wp.z + (nl > 0.3 ? wn.z / nl : 1) * 2 };
+    if (P.seat) P.seat = null;
+    P.x = best.x; P.z = best.z;
+    P.yaw = Math.atan2(-(wp.x - P.x), -(wp.z - P.z));
+    P.pitch = Math.max(-1.2, Math.min(1.2, Math.atan2(wp.y - EYE, Math.hypot(wp.x - P.x, wp.z - P.z))));
+  };
+
+  /* ---------- catalog: every item in one list, with search ---------- */
+  const norm = s => String(s || '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ۀة]/g, 'ه').replace(/[أإآ]/g, 'ا').replace(/ؤ/g, 'و')
+    .replace(/[ً-ٰٟـ]/g, '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[‌‏‎«»"'(),.،؛:]/g, ' ').replace(/\s+/g, ' ').toLowerCase().trim();
+  const HOME = {};   // where each item really lives (the timeline hall only has copies)
+  spots.forEach((s, i) => { if (s.kind === 'item' && s.room !== 'fresh' && IT[s.id] && HOME[s.id] === undefined) HOME[s.id] = i; });
+  const CAT = Object.keys(HOME).map(id => {
+    const it = IT[id], i = HOME[id], room = spots[i].room, wing = R[room].wing;
+    return { id, i, room, wing, key: norm([it.n, it.c, it.y, roomTitle(room), W[wing].name, it.d].join(' ')).replace(/ /g, '') };
+  }).sort((a, b) => a.i - b.i);
+  let catW = '', catFilled = false;
+  const catRows = CAT.map(c => {
+    const it = IT[c.id], li = document.createElement('li'), b = document.createElement('button');
+    const im = document.createElement('img'), tx = document.createElement('span'), nm = document.createElement('b'), sm = document.createElement('small'), go = document.createElement('span');
+    b.type = 'button'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+    nm.textContent = it.n; sm.textContent = [it.c, it.y, roomTitle(c.room)].filter(Boolean).join('، ');
+    go.className = 'go'; go.textContent = 'برو پیشش';
+    tx.append(nm, sm); b.append(im, tx, go); li.append(b);
+    b.addEventListener('click', () => goTo(c));
+    return { c, li, im };
+  });
+  const noneLi = document.createElement('li'); noneLi.className = 'empty'; noneLi.textContent = 'چیزی پیدا نشد. یه کلمه‌ی دیگه امتحان کن.';
+  $('#catl').replaceChildren(...catRows.map(r => r.li), noneLi);
+  const drawCat = () => {
+    const words = norm($('#catq').value).split(' ').filter(Boolean);
+    let n = 0;
+    for (const r of catRows) { const ok = (!catW || r.c.wing === catW) && words.every(w => r.c.key.includes(w)); r.li.hidden = !ok; if (ok) n++; }
+    noneLi.hidden = n > 0;
+    $('#catn').textContent = n ? `${fa(n)} وسیله${words.length || catW ? ' پیدا شد' : ' توی موزه‌ست'}. روی هر کدوم بزنی، می‌ری جلوش.` : '';
+  };
+  const openCat = () => {
+    if (!catFilled) { catFilled = true; for (const r of catRows) r.im.src = small(imgOf(r.c.id, 'f')); }
+    drawCat(); openOv($('#cat'), $('#catq')); $('#catl').scrollTop = 0;
+  };
+  const goTo = c => {
+    if (HUNT.on && HUNT.list.slice(HUNT.at).some(h => h.id === c.id)) { pop('این یکی از گنج‌های بازیه؛ باید خودت پیداش کنی! 😉'); return; }
+    if (mp.follow) stopFollow();
+    standAt(c.i); closeOv($('#cat'), false);
+    pop('رسیدی جلوی «' + IT[c.id].n + '»');
+  };
+  $('#catq').addEventListener('input', drawCat);
+  $('#catq').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = catRows.find(x => !x.li.hidden); if (r) r.li.querySelector('button').focus(); } });
+  for (const b of document.querySelectorAll('#catseg button')) b.addEventListener('click', () => {
+    catW = b.dataset.w;
+    for (const x of document.querySelectorAll('#catseg button')) x.setAttribute('aria-pressed', String(x === b));
+    drawCat(); $('#catl').scrollTop = 0;
+  });
+  $('#catb').addEventListener('click', openCat);
+  $('#catx').addEventListener('click', () => closeOv($('#cat'), false));
+
+  /* ---------- treasure hunt: find random items as fast as you can ---------- */
+  const HUNT = { on: false, list: [], at: 0, el: 0, pen: 0, hint: 0, found: 0, n: 5 };
+  const huntBest = n => { const v = parseFloat(store.get('museum-hunt-' + n)); return v > 0 ? v : 0; };
+  const huntCur = () => HUNT.list[HUNT.at];
+  const hintText = c => {
+    if (HUNT.hint >= 2) return roomTitle(c.room) + '؛ روی نقشه‌ی کوچیک علامت داره';
+    return 'توی ' + (W[R[c.room].wing].name || roomTitle(c.room));
+  };
+  const drawHuntTime = () => {
+    if (!HUNT.on) return;
+    const t = lri(clock(HUNT.el + HUNT.pen));
+    $('#hunc').textContent = `گنج ${fa(HUNT.at + 1)} از ${fa(HUNT.list.length)}   ⏱ ${t}`;
+    if (!$('#hd').hidden && !$('#hdrun').hidden) $('#hdtime').textContent = clock(HUNT.el + HUNT.pen);
+  };
+  const drawHunt = () => {
+    document.body.classList.toggle('hunting', HUNT.on);
+    $('#hunb').classList.toggle('on', HUNT.on);
+    $('#hunn').textContent = HUNT.on ? fa(HUNT.list.length - HUNT.at) : '';
+    $('#hunt').hidden = !HUNT.on;
+    if (!HUNT.on) return;
+    const c = huntCur();
+    $('#huni').src = small(imgOf(c.id, 'f')); $('#hunname').textContent = IT[c.id].n;
+    $('#hunhint').textContent = HUNT.hint ? hintText(c) : '';
+    drawHuntTime();
+  };
+  const drawHD = mode => {
+    $('#hdstart').hidden = mode !== 'start'; $('#hdrun').hidden = mode !== 'run'; $('#hdend').hidden = mode !== 'end';
+    if (mode === 'start') {
+      for (const b of document.querySelectorAll('#hdseg button')) b.setAttribute('aria-pressed', String(+b.dataset.n === HUNT.n));
+      const bs = [3, 5, 10].filter(huntBest).map(n => `${fa(n)} تایی: ${lri(clock(huntBest(n)))}`);
+      $('#hdbest').textContent = bs.length ? 'بهترین رکوردهات: ' + bs.join('، ') : '';
+    } else if (mode === 'run') {
+      const c = huntCur(), it = IT[c.id];
+      $('#hdnum').textContent = `گنج ${fa(HUNT.at + 1)} از ${fa(HUNT.list.length)}: این وسیله رو توی موزه پیدا کن و روش کلیک کن.`;
+      $('#hdimg').src = imgOf(c.id, 'f'); $('#hdimg').alt = it.n; $('#hdname').textContent = it.n;
+      $('#hdh1').textContent = HUNT.hint ? '🔎 ' + hintText(c) : '';
+      $('#hdtime').textContent = clock(HUNT.el + HUNT.pen); $('#hdfound').textContent = `${fa(HUNT.found)} از ${fa(HUNT.list.length)}`;
+      $('#hdhint').disabled = HUNT.hint >= 2;
+      $('#hdhint').textContent = HUNT.hint >= 2 ? 'راهنما تموم شد' : HUNT.hint ? 'راهنمای بیشتر (۳۰+ ثانیه)' : 'راهنما (۳۰+ ثانیه)';
+    }
+  };
+  const openHunt = () => { drawHD(HUNT.on ? 'run' : 'start'); openOv($('#hd'), HUNT.on ? $('#hdback') : $('#hdgo')); };
+  const startHunt = () => {
+    const sh = shuffle(CAT.length).map(i => CAT[i]), out = [], used = new Set();
+    for (const c of sh) if (out.length < HUNT.n && !used.has(c.room)) { out.push(c); used.add(c.room); }
+    for (const c of sh) if (out.length < HUNT.n && !out.includes(c)) out.push(c);
+    Object.assign(HUNT, { on: true, list: out, at: 0, el: 0, pen: 0, hint: 0, found: 0 });
+    drawHunt(); closeOv($('#hd'), false);
+    pop('بازی شروع شد! عکس گنج بالای صفحه‌ست.', 4000);
+  };
+  const finishHunt = () => {
+    HUNT.on = false; drawHunt();
+    const total = HUNT.el + HUNT.pen, all = HUNT.found === HUNT.list.length, old = huntBest(HUNT.list.length);
+    const record = all && (!old || total < old);
+    if (record) store.set('museum-hunt-' + HUNT.list.length, String(Math.round(total)));
+    $('#hdmsg').textContent = all ? (record ? '🏆 آفرین! همه رو پیدا کردی و رکورد جدید زدی!' : '🎉 آفرین! همه‌ی گنج‌ها رو پیدا کردی.') : `بازی تموم شد. ${fa(HUNT.found)} تا از ${fa(HUNT.list.length)} گنج رو پیدا کردی.`;
+    $('#hdet').textContent = clock(total); $('#hdef').textContent = `${fa(HUNT.found)} از ${fa(HUNT.list.length)}`;
+    const best = huntBest(HUNT.list.length); $('#hdeb').textContent = best ? clock(best) : '—';
+    drawHD('end'); if ($('#hd').hidden) openOv($('#hd'), $('#hdclose'));
+  };
+  const nextHunt = () => { HUNT.at++; HUNT.hint = 0; if (HUNT.at >= HUNT.list.length) { finishHunt(); return true; } drawHunt(); return false; };
+  /* true when the click finished the game (then the end window shows instead of the info panel) */
+  const huntCheck = s => {
+    if (!HUNT.on) return false;
+    const j = HUNT.list.findIndex((c, n) => n >= HUNT.at && c.id === s.id); if (j < 0) return false;
+    if (s.room === 'fresh') { pop('این فقط کپیش روی خط زمانه؛ اصلش رو توی تالار خودش پیدا کن!', 4500); return false; }
+    [HUNT.list[HUNT.at], HUNT.list[j]] = [HUNT.list[j], HUNT.list[HUNT.at]];
+    HUNT.found++;
+    if (nextHunt()) return true;
+    pop(`🎉 پیدا شد! ${fa(HUNT.list.length - HUNT.at)} تا گنج دیگه مونده.`, 4000);
+    return false;
+  };
+  for (const b of document.querySelectorAll('#hdseg button')) b.addEventListener('click', () => { HUNT.n = +b.dataset.n; drawHD('start'); });
+  $('#hdgo').addEventListener('click', startHunt);
+  $('#hdagain').addEventListener('click', () => drawHD('start'));
+  $('#hdhint').addEventListener('click', () => { if (HUNT.hint >= 2) return; HUNT.hint++; HUNT.pen += 30; drawHD('run'); drawHunt(); });
+  $('#hdskip').addEventListener('click', () => { HUNT.pen += 60; if (!nextHunt()) { drawHD('run'); pop('رفتیم سراغ گنج بعدی.'); } });
+  $('#hdquit').addEventListener('click', () => { HUNT.on = false; drawHunt(); drawHD('start'); });
+  for (const id of ['#hdx', '#hdback', '#hdclose']) $(id).addEventListener('click', () => closeOv($('#hd'), false));
+  $('#hunb').addEventListener('click', openHunt);
+  $('#hunt').addEventListener('click', openHunt);
+  const huntMap = (x, w) => {
+    if (!HUNT.on || HUNT.hint < 2) return;
+    const c = huntCur(); if (c.wx === undefined) { itemPos(c.i); c.wx = wp.x; c.wz = wp.z; }
+    const [mx, my] = mapPt(w, c.wx, c.wz), r = w * (0.03 + 0.012 * Math.sin(performance.now() / 220));
+    x.beginPath(); x.arc(mx, my, r, 0, Math.PI * 2); x.lineWidth = 4; x.strokeStyle = '#FFD86B'; x.stroke();
+    x.beginPath(); x.arc(mx, my, w * 0.012, 0, Math.PI * 2); x.fillStyle = '#FFD86B'; x.fill();
+  };
+
+  /* ---------- guestbook: messages are kept on the museum server ---------- */
+  const gbURL = () => { const u = serverURL(); return u ? u.replace(/^ws(s?):/i, 'http$1:').replace(/\/ws\/?$/, '/guestbook') : ''; };
+  const gbSt = t => { $('#gbst').textContent = t; };
+  const when = at => {
+    const d = Math.max(0, Date.now() / 1000 - at);
+    if (d < 60) return 'همین الان';
+    if (d < 3600) return fa(Math.floor(d / 60)) + ' دقیقه پیش';
+    if (d < 86400) return fa(Math.floor(d / 3600)) + ' ساعت پیش';
+    if (d < 86400 * 30) return fa(Math.floor(d / 86400)) + ' روز پیش';
+    try { return new Date(at * 1000).toLocaleDateString('fa-IR'); } catch (e) { return ''; }
+  };
+  const drawGB = (list, total) => {
+    if (!list.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'هنوز کسی پیامی نذاشته. اولین نفر باش!'; $('#gbl').replaceChildren(li); }
+    else $('#gbl').replaceChildren(...list.map(e => {
+      const li = document.createElement('li'), b = document.createElement('b'), sm = document.createElement('small'), p = document.createElement('p');
+      b.textContent = e.n; sm.textContent = when(e.at); p.textContent = e.t; li.append(b, sm, p); return li;
+    }));
+    $('#gbinfo').textContent = total ? `${fa(total)} پیام از بازدیدکننده‌ها. تو هم یه یادگاری بنویس.` : 'تو هم یه یادگاری برای موزه بنویس.';
+  };
+  const gbFetch = opts => {
+    const u = gbURL();
+    if (!u) return Promise.reject(new Error('nourl'));
+    if (location.protocol === 'https:' && !window.MuseumApp && /^http:/i.test(u)) return Promise.reject(new Error('https'));
+    const ac = window.AbortController ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 9000);
+    return fetch(u, Object.assign({ cache: 'no-store', signal: ac ? ac.signal : undefined }, opts))
+      .then(r => r.json().catch(() => ({ ok: false, err: 'bad' })).then(j => ({ status: r.status, j: j || {} })))
+      .finally(() => clearTimeout(to));
+  };
+  const gbFail = e => (e && e.message === 'https' ? 'از این نسخه‌ی سایت نمیشه دفتر یادبود رو دید؛ از برنامه‌ی موزه استفاده کن.' : 'به سرور موزه وصل نشد. اینترنت رو چک کن و دوباره امتحان کن.');
+  const loadGB = () => {
+    gbSt('در حال گرفتن پیام‌ها…');
+    gbFetch().then(({ status, j }) => {
+      if (j.ok) { drawGB(j.list || [], j.total || 0); gbSt(''); }
+      else gbSt(status === 404 ? 'سرور موزه هنوز دفتر یادبود رو نداره؛ باید به‌روز بشه.' : 'پیام‌ها نیومد. یه کم بعد دوباره امتحان کن.');
+    }).catch(e => gbSt(gbFail(e)));
+  };
+  const openGB = () => {
+    if (!$('#gbn').value) $('#gbn').value = store.get('museum-name');
+    $('#gbl').replaceChildren(); openOv($('#gb'), $('#gbt')); loadGB();
+  };
+  $('#gbs').addEventListener('click', () => {
+    const name = $('#gbn').value.replace(/\s+/g, ' ').trim().slice(0, 20), text = $('#gbt').value.trim().slice(0, 300);
+    if (!name) { gbSt('اول اسمت رو بنویس.'); $('#gbn').focus(); return; }
+    if (!text) { gbSt('پیامت رو بنویس.'); $('#gbt').focus(); return; }
+    $('#gbs').disabled = true; gbSt('در حال ثبت…');
+    gbFetch({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ name, text }) }).then(({ status, j }) => {
+      if (j.ok) { $('#gbt').value = ''; store.set('museum-name', name); drawGB(j.list || [], j.total || 0); gbSt('پیامت ثبت شد. ممنون! 🌹'); $('#gbl').scrollTop = 0; }
+      else gbSt({ slow: 'یه کم صبر کن، بعد دوباره بفرست.', day: 'امروز به اندازه‌ی کافی پیام گذاشتی؛ فردا دوباره بیا.', empty: 'اسم و پیام نباید خالی باشه.' }[j.err] || (status === 404 ? 'سرور موزه هنوز دفتر یادبود رو نداره؛ باید به‌روز بشه.' : 'پیام ثبت نشد. دوباره امتحان کن.'));
+    }).catch(e => gbSt(gbFail(e))).finally(() => { $('#gbs').disabled = false; });
+  });
+  $('#gbx').addEventListener('click', () => closeOv($('#gb'), false));
+
+  /* ---------- close-up viewer: wheel or two fingers to zoom, drag to move, flip to see the other side ---------- */
+  const ZV = { list: [], at: 0, s: 1, fit: 1, tx: 0, ty: 0, w: 1, h: 1, ptrs: new Map(), pinch: null, tap: 0, moved: 0, busy: false, title: '' };
+  const zv = $('#zv'), zvs = $('#zvs'), zvf = $('#zvf'), zvi = $('#zvi');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const zvDraw = () => { zvi.style.transform = `translate(${ZV.tx - ZV.w * ZV.s / 2}px, ${ZV.ty - ZV.h * ZV.s / 2}px) scale(${ZV.s})`; };
+  const zvMax = () => Math.max(ZV.fit * 6, 2.5);
+  const zvClamp = () => {
+    const r = zvs.getBoundingClientRect(), lx = Math.max(0, (ZV.w * ZV.s - r.width) / 2 + 40), ly = Math.max(0, (ZV.h * ZV.s - r.height) / 2 + 40);
+    if (ZV.s <= ZV.fit * 1.001) { ZV.tx = ZV.ty = 0; return; }
+    ZV.tx = Math.max(-lx, Math.min(lx, ZV.tx)); ZV.ty = Math.max(-ly, Math.min(ly, ZV.ty));
+  };
+  const zvFit = () => {
+    const r = zvs.getBoundingClientRect();
+    ZV.fit = Math.max(0.05, Math.min((r.width - 24) / ZV.w, (r.height - 70) / ZV.h)); ZV.s = ZV.fit; ZV.tx = ZV.ty = 0; zvDraw();
+  };
+  const zvZoom = (f, px, py) => {
+    const ns = Math.max(ZV.fit, Math.min(zvMax(), ZV.s * f)), k = ns / ZV.s;
+    ZV.tx = px - (px - ZV.tx) * k; ZV.ty = py - (py - ZV.ty) * k; ZV.s = ns; zvClamp(); zvDraw();
+  };
+  const zvShow = i => {
+    ZV.at = i; const [src, cap] = ZV.list[i];
+    const done = () => { ZV.w = zvi.naturalWidth || 1; ZV.h = zvi.naturalHeight || 1; zvFit(); zvi.style.opacity = '1'; };
+    zvi.style.opacity = '0'; zvi.onload = done; zvi.alt = ZV.title + ' (' + cap + ')'; zvi.src = src;
+    if (zvi.complete && zvi.naturalWidth) done();
+    $('#zvt').textContent = ZV.title + (cap ? ' · ' + cap : '');
+  };
+  const zvFlip = () => {
+    if (ZV.list.length < 2 || ZV.busy) return;
+    const next = (ZV.at + 1) % ZV.list.length;
+    if (calm) { zvShow(next); return; }
+    ZV.busy = true; zvf.classList.add('turn'); zvf.style.transform = 'rotateY(90deg)';
+    setTimeout(() => {
+      zvf.classList.remove('turn'); zvf.style.transform = 'rotateY(-90deg)'; zvShow(next);
+      void zvf.offsetWidth; zvf.classList.add('turn'); zvf.style.transform = 'rotateY(0deg)';
+      setTimeout(() => { zvf.classList.remove('turn'); zvf.style.transform = ''; ZV.busy = false; }, 230);
+    }, 210);
+  };
+  const openZoom = (list, at, title) => {
+    if (!list.length) return;
+    ZV.list = list; ZV.title = title; ZV.busy = false; zvf.style.transform = '';
+    for (const [src] of list) { const im = new Image(); im.src = src; }
+    $('#zvflip').hidden = list.length < 2; $('#zvflip').textContent = list.length === 2 ? 'برگردون (پشت و رو)' : 'عکس بعدی';
+    zv.hidden = false; zvShow(at || 0); if (!TOUCH) setTimeout(() => $('#zvx').focus(), 0);
+  };
+  const closeZoom = () => { if (zv.hidden) return; zv.hidden = true; ZV.ptrs.clear(); zvi.removeAttribute('src'); $('#px').focus(); };
+  const zvMid = (x, y) => { const r = zvs.getBoundingClientRect(); return [x - r.left - r.width / 2, y - r.top - r.height / 2]; };
+  zvs.addEventListener('pointerdown', e => {
+    try { zvs.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
+    ZV.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); zvs.classList.add('grab');
+    if (ZV.ptrs.size === 1) ZV.moved = 0;
+    if (ZV.ptrs.size === 2) { const [a, b] = [...ZV.ptrs.values()]; ZV.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; ZV.moved = 99; }
+  });
+  zvs.addEventListener('pointermove', e => {
+    const p = ZV.ptrs.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ZV.ptrs.size === 1) { ZV.moved += Math.abs(dx) + Math.abs(dy); ZV.tx += dx; ZV.ty += dy; zvClamp(); zvDraw(); }
+    else if (ZV.ptrs.size === 2 && ZV.pinch) {
+      const [a, b] = [...ZV.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      ZV.tx += mx - ZV.pinch.mx; ZV.ty += my - ZV.pinch.my;
+      const [px, py] = zvMid(mx, my); if (ZV.pinch.d > 0) zvZoom(d / ZV.pinch.d, px, py); else { zvClamp(); zvDraw(); }
+      ZV.pinch = { d, mx, my };
+    }
+  });
+  const zvUp = e => {
+    if (!ZV.ptrs.has(e.pointerId)) return;
+    ZV.ptrs.delete(e.pointerId); if (ZV.ptrs.size < 2) ZV.pinch = null;
+    if (ZV.ptrs.size) return;
+    zvs.classList.remove('grab');
+    if (e.type === 'pointerup' && ZV.moved < 8) {   // double tap / double click: zoom in there, or back to the start
+      const now = performance.now();
+      if (now - ZV.tap < 330) { ZV.tap = 0; if (ZV.s > ZV.fit * 1.05) zvFit(); else { const [px, py] = zvMid(e.clientX, e.clientY); zvZoom(2.6, px, py); } }
+      else ZV.tap = now;
+    }
+  };
+  zvs.addEventListener('pointerup', zvUp); zvs.addEventListener('pointercancel', zvUp);
+  zvs.addEventListener('wheel', e => { e.preventDefault(); const [px, py] = zvMid(e.clientX, e.clientY); zvZoom(Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * 0.0022), px, py); }, { passive: false });
+  $('#zvflip').addEventListener('click', zvFlip);
+  $('#zvin').addEventListener('click', () => zvZoom(1.5, 0, 0));
+  $('#zvout').addEventListener('click', () => zvZoom(1 / 1.5, 0, 0));
+  $('#zvfit').addEventListener('click', zvFit);
+  $('#zvx').addEventListener('click', closeZoom);
+  addEventListener('resize', () => { if (!zv.hidden) zvFit(); });
+  addEventListener('keydown', e => {
+    if (zv.hidden || e.key === 'Tab') return;
+    const act = { Escape: closeZoom, KeyF: zvFlip, ArrowLeft: zvFlip, ArrowRight: zvFlip, Equal: () => zvZoom(1.5, 0, 0), NumpadAdd: () => zvZoom(1.5, 0, 0), Minus: () => zvZoom(1 / 1.5, 0, 0), NumpadSubtract: () => zvZoom(1 / 1.5, 0, 0), Digit0: zvFit }[e.code];
+    if (e.code === 'Enter' || e.code === 'Space') return;
+    e.stopImmediatePropagation(); if (act) { e.preventDefault(); act(); }
+  }, true);
+  /* from the info panel: tap a picture, or the button under the pictures */
+  const zoomList = () => PIMGS.filter(([src]) => !src.includes('/maps/'));
+  $('#pimg').addEventListener('click', e => {
+    const im = e.target.closest('img'); if (!im) return;
+    const n = [...$('#pimg').querySelectorAll('img')].indexOf(im), it = PIMGS[n]; if (!it) return;
+    if (it[0].includes('/maps/')) openZoom([it], 0, PTITLE); else openZoom(zoomList(), zoomList().indexOf(it), PTITLE);
+  });
+  $('#pz').addEventListener('click', () => openZoom(zoomList(), 0, PTITLE));
+
+  /* ---------- tour guide: one visitor leads, the others follow and see what they open ---------- */
+  const guideOK = () => mp.on && parseFloat(mp.sv) >= 1.2;
+  const retag = o => {
+    o.g.remove(o.tag); dropSprite(o.tag);
+    o.tag = mpLabel([(o.gd ? '🧭 راهنمای تور: ' : '') + o.name], hexc(MPC[o.color % MPC.length])); o.tag.position.y = 1.66; o.g.add(o.tag);
+  };
+  let stuckT = 0, followTurn = false;
+  const stopFollow = msg => {
+    if (!mp.follow) return;
+    mp.follow = 0; followName = ''; stuckT = 0;
+    post('', msg || 'دنبال کردن تموم شد.', '', true); drawState();
+  };
+  const startFollow = id => {
+    const o = mp.others.get(id); if (!o) return;
+    mp.follow = id; followName = o.name; stuckT = 0;
+    post('', `داری ${o.name} رو دنبال می‌کنی. هر وقت خواستی، خودت راه برو تا تموم بشه.`, '', true);
+    drawState(); $('#mp').hidden = true; uiOpen = false; if (!active) $('#go').click(); else resume(false);
+  };
+  const followStep = dt => {
+    const o = mp.others.get(mp.follow); if (!o) { stopFollow('کسی که دنبالش می‌کردی رفت؛ دنبال کردن تموم شد.'); return; }
+    /* stand a little behind and to one side of the guide, so they don't block the view */
+    const gx = o.tx, gz = o.tz, sd = mp.id % 2 ? 0.9 : -0.9, sn = Math.sin(o.ty), cs = Math.cos(o.ty);
+    let bx = gx + sn * 1.6 + cs * sd, bz = gz + cs * 1.6 - sn * sd;
+    if (hit(bx, bz)) { bx = gx + sn * 1.7; bz = gz + cs * 1.7; }
+    const okB = !hit(bx, bz), tx = okB ? bx : gx, tz = okB ? bz : gz;
+    if (P.seat) { if (Math.hypot(gx - P.x, gz - P.z) > 3) standUp(); else return; }
+    const dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz);
+    if (d > 14 || stuckT > 1.2) { P.x = tx; P.z = tz; stuckT = 0; P.yaw = o.ty; followTurn = false; return; }
+    if (d < 0.3) {   // arrived: turn once to look where the guide is looking
+      stuckT = 0;
+      if (followTurn) { const dd = Math.atan2(Math.sin(o.ty - P.yaw), Math.cos(o.ty - P.yaw)); if (Math.abs(dd) < 0.04) followTurn = false; else P.yaw += dd * Math.min(1, dt * 3); }
+      return;
+    }
+    followTurn = true;
+    const sp = Math.min(d, (d > 4 ? 8 : 4.2) * dt), mx = dx / d * sp, mz = dz / d * sp, ox = P.x, oz = P.z;
+    if (!hit(P.x + mx, P.z)) P.x += mx;
+    if (!hit(P.x, P.z + mz)) P.z += mz;
+    stuckT = Math.hypot(P.x - ox, P.z - oz) < sp * 0.3 ? stuckT + dt : 0;
+    if (d > 0.8) { const want = Math.atan2(-(gx - P.x), -(gz - P.z)); P.yaw += Math.atan2(Math.sin(want - P.yaw), Math.cos(want - P.yaw)) * Math.min(1, dt * 4); }
+  };
+  const spotName = s => s.kind === 'item' ? IT[s.id].n : s.kind === 'board' ? roomTitle(s.room) : s.kind === 'featured' ? 'وسیله‌ی ویژه' : '';
+  const guideShow = i => { if (mp.on && mp.guide && mp.ws && mp.ws.readyState === 1 && spotName(spots[i])) mp.ws.send(JSON.stringify({ t: 'show', spot: i })); };
+  const onGuideMsg = m => {
+    if (m.t === 'guide') {
+      if (m.id === mp.id) {
+        mp.guide = !!m.on; drawState();
+        post('', mp.guide ? 'حالا راهنمای توری. هر وسیله‌ای رو باز کنی، برای دنبال‌کننده‌هات هم باز میشه.' : 'دیگه راهنمای تور نیستی.', '', true);
+        return;
+      }
+      const o = mp.others.get(m.id); if (!o) return;
+      o.gd = !!m.on; retag(o); drawState();
+      if (o.gd) post('', `${o.name} راهنمای تور شد. از دکمه‌ی آدم‌ها، «دنبال کن» رو بزن تا همراهش بری.`, '', true);
+    } else if (m.t === 'show') {
+      const o = mp.others.get(m.id), s = spots[m.spot]; if (!o || !s || !spotName(s)) return;
+      if (mp.follow === m.id && active && !uiOpen) openInfo(m.spot, true);
+      else post(o.name, `داره «${spotName(s)}» رو نشون میده.`, hexc(MPC[o.color % MPC.length]));
+    }
+  };
+  $('#mpguide').addEventListener('click', () => { if (guideOK() && mp.ws && mp.ws.readyState === 1) mp.ws.send(JSON.stringify({ t: 'guide', on: !mp.guide })); });
+
   /* ---------- draw only nearby things: walls hide the far rooms anyway ---------- */
   scene.updateMatrixWorld(true);
   const CULL = TOUCH ? 21 : 30, cullList = [];
@@ -2399,6 +3027,7 @@ const main = async () => {
       let f = (K.f ? 1 : 0) - (K.b ? 1 : 0) - joy.y, s = (K.r ? 1 : 0) - (K.l ? 1 : 0) + joy.x;
       if (Math.abs(f) < 0.12 && !K.f && !K.b) f = 0;
       if (Math.abs(s) < 0.12 && !K.l && !K.r) s = 0;
+      if ((f || s) && mp.follow) stopFollow();
       if ((f || s) && P.seat) { standUp(); f = s = 0; }
       if (f || s) {
         const len = Math.hypot(f, s); if (len > 1) { f /= len; s /= len; }
@@ -2406,7 +3035,8 @@ const main = async () => {
         const dx = (-sn * f + co * s) * spd, dzv = (-co * f - sn * s) * spd;
         if (!hit(P.x + dx, P.z)) P.x += dx;
         if (!hit(P.x, P.z + dzv)) P.z += dzv;
-      }
+      } else if (mp.follow) followStep(dt);
+      if (HUNT.on) { HUNT.el += dt; if (tick % 20 === 0) drawHuntTime(); }
     }
     camera.position.set(P.x, P.seat ? P.seat.eye : EYE, P.z); camera.rotation.y = P.yaw; camera.rotation.x = P.pitch;
     for (const b of bills) b.rotation.y = Math.atan2(P.x - b.position.x, P.z - b.position.z);
@@ -2427,7 +3057,7 @@ const main = async () => {
     if (active && playing !== musicKey(curRoom)) roomMusic(musicKey(curRoom));
     mixMusic(dt);
     mpFrame(dt, performance.now());
-    if (tick % 2 === 0) { drawMap(mini, 336, 336, false, curRoom, P.x, P.z, P.yaw); mpMap(mini, 336, 336); }
+    if (tick % 2 === 0) { drawMap(mini, 336, 336, false, curRoom, P.x, P.z, P.yaw); mpMap(mini, 336, 336); huntMap(mini, 336); }
     if (tick % 6 === 0) cull();
     renderer.render(scene, camera);
   };
