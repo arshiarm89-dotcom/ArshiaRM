@@ -186,6 +186,24 @@ body{touch-action:none}
 #mpguide{width:100%;margin-top:12px;background:#2a251d;color:var(--ink);border:1px solid var(--gold)}
 #mpguide[aria-pressed="true"]{background:var(--gold);color:#14120E}
 #mpguide[hidden]{display:none}
+#pk .card{width:min(860px,100%)}
+#pkall{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;margin-top:6px;overflow:hidden}
+#pkall[hidden],#pkone[hidden]{display:none}
+#pkl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:flex-end;position:relative;z-index:0}
+#pkl button{background:none;border:0;padding:0;min-height:0;display:block;color:var(--mut);transform:translateY(130%) scale(.45);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.2),opacity .35s}
+#pk.open #pkl button{transform:none;opacity:1}
+#pkl img{display:block;height:min(24vh,190px);width:auto;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.55);border:2px solid transparent}
+#pkl button:hover img,#pkl button:focus-visible img{border-color:var(--gold)}
+#pkl small{display:block;text-align:center;font-size:12px;margin-top:4px}
+#pkbox{background:none;border:0;padding:0;min-height:0;position:relative;z-index:1;cursor:zoom-in}
+#pkbox img{display:block;height:min(22vh,180px);width:auto;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+#pkone{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+#pkstage{flex:1;min-height:120px;perspective:1400px;display:flex;align-items:center;justify-content:center}
+#pkflip{height:100%;width:100%;display:flex;align-items:center;justify-content:center}
+#pkflip.turn{transition:transform .2s ease-in}
+#pkimg{max-height:100%;max-width:100%;object-fit:contain;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.55);cursor:zoom-in}
+#pkone .row2{margin-top:0}
+@media (max-height:520px){#pkd{display:none}#pkl img{height:27vh}#pkbox img{height:22vh}#pkl{gap:8px}}
 @media (max-height:520px){.big.ov{padding:6px}.big .card{height:100%;padding:10px 14px;border-radius:14px}.big .nhead{margin-bottom:4px}.big .nhead h2{font-size:19px;margin:0}.big .xbtn{width:38px;height:38px;min-height:38px}#catq{min-height:40px}#catseg{margin-top:6px}#catseg button{min-height:36px}#catn{display:none}#catl{margin-top:6px}#catl button{min-height:54px;padding:4px 8px}#catl img{width:58px;height:42px}#gbinfo{display:none}#gbt{height:48px;min-height:48px;margin-top:6px}.gbrow .fld,.gbrow button{min-height:42px}#hd .card{padding:14px 18px}#hdimg{max-height:26vh}}
 </style>
 </head>
@@ -360,6 +378,22 @@ body{touch-action:none}
   </div>
 </div>
 
+<div id="pk" class="ov big" role="dialog" aria-modal="true" aria-labelledby="pkt" hidden>
+  <div class="card ncard">
+    <div class="nhead"><h2 id="pkt">پک یادبود «باهم برای ایران»</h2><button id="pkx" class="xbtn" type="button" aria-label="بستن"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p id="pkd" class="help" style="margin:0"></p>
+    <div id="pkall">
+      <ul id="pkl"></ul>
+      <button id="pkbox" type="button" aria-label="دیدن خود جعبه از نزدیک"><img alt="جعبه‌ی پک یادبود"></button>
+    </div>
+    <div id="pkone" hidden>
+      <p id="pkn" class="help" style="margin:0"></p>
+      <div id="pkstage"><div id="pkflip"><img id="pkimg" alt=""></div></div>
+      <div class="row2"><button id="pkprev" type="button" class="alt">→ دفتر قبلی</button><button id="pkturn" type="button">برگردون</button><button id="pknext" type="button" class="alt">دفتر بعدی ←</button></div>
+      <div class="row2"><button id="pkzoom" type="button" class="alt">دیدن از نزدیک</button><button id="pkback" type="button" class="alt">همه‌ی دفترها</button></div>
+    </div>
+  </div>
+</div>
 <div id="zv" role="dialog" aria-modal="true" aria-label="دیدن از نزدیک" hidden>
   <div id="zvs"><div id="zvf"><img id="zvi" alt=""></div><p id="zvt"></p></div>
   <div id="zvbar">
@@ -495,7 +529,7 @@ const FF = 'VazirLocal, Vazirmatn, Tahoma, sans-serif';
 /* ---------- museum data (matches the floor plan) ---------- */
 const S = 12, H = 5, T = 0.3, D = 3.2, DH = 3.6, EYE = 1.65, RAD = 0.35, SURF = S / 2 - T / 2;
 const G = [
-  ['afg', 'arab', 'arab', 'ir'],
+  ['afg', 'arab', 'arab', 'ir', 'irbank', 'print'],
   ['comm', 'atrium', 'atrium', 'pahlavi', 'bank'],
   ['usa', 'atrium', 'atrium', 'qajar'],
   ['eu', 'fresh', 'lobby', 'cinema'],
@@ -512,7 +546,7 @@ const R = {
   atrium:  { n: 2,  name: 'حیاط مرکزی',    wing: 'pub' },
   qajar:   { n: 3,  name: 'قاجار',         wing: 'iran',  face: 'W', d: 'وسیله‌های دوره‌ی قاجار', s: 'کاشی هفت‌رنگ، آینه‌کاری و ارسی', a: 'معماری قاجار: کاشی هفت‌رنگ، سقف آینه‌کاری، پنجره‌ی ارسی رنگی، طاق‌نماهای جناغی و لوستر.' },
   pahlavi: { n: 4,  name: 'پهلوی',         wing: 'iran',  face: 'S', d: 'وسیله‌های دوره‌ی پهلوی؛ پول‌ها و سکه‌ها از دروازه‌ی سنگی، توی بخش بانک ملی', s: 'آجرکاری و ستون‌های تخت‌جمشیدی', a: 'معماری دوره‌ی پهلوی: آجرکاری، ستون‌های تخت‌جمشیدی با سر گاو، نوار نقش هخامنشی و سقف چهارخانه.' },
-  ir:      { n: 5,  name: 'جمهوری اسلامی', wing: 'iran',  face: 'S', d: 'وسیله‌های دوره‌ی جمهوری اسلامی', s: 'کاشی گره‌چینی، مقرنس و گنبد', a: 'معماری امروزی ایران: سنگ تراورتن، کاشی گره‌چینی فیروزه‌ای، مقرنس و گنبد کاشی‌کاری.' },
+  ir:      { n: 5,  name: 'جمهوری اسلامی', wing: 'iran',  face: 'S', d: 'دوره‌ی جمهوری اسلامی؛ پول‌ها توی بخش بانک ملی ایران و مجله‌ها و روزنامه‌ها توی چاپخونه', s: 'کاشی گره‌چینی، مقرنس و گنبد', a: 'معماری امروزی ایران: سنگ تراورتن، کاشی گره‌چینی فیروزه‌ای، مقرنس و گنبد کاشی‌کاری.' },
   arab:    { n: 6,  name: 'کشورهای عربی', wing: 'reg',   face: 'S', d: 'وسیله‌های کشورهای عربی؛ هر کشور یه گوشه‌ی جدا', s: 'سنگ ابلق، طاق نعل‌اسبی، مشربیه و فانوس', a: 'معماری عربی: سنگ‌های راه‌راه سیاه و سفید (ابلق)، طاق‌های نعل‌اسبی، مشربیه‌ی چوبی، سقف نقاشی‌شده و فانوس‌های برنجی. این تالار دوبرابر بقیه‌ست تا هر کشور عربی جای خودش رو داشته باشه.' },
   afg:     { n: 7,  name: 'افغانستان',     wing: 'reg',   face: 'E', d: 'وسیله‌های افغانستان، به ترتیب زمان', s: 'کاه‌گل، کاشی لاجوردی و تیرهای چوبی', a: 'معماری افغانستان: دیوار کاه‌گلی، کاشی لاجوردی، ستون‌ها و تیرهای چوبی و فرش افغانی.' },
   comm:    { n: 8,  name: 'کمونیست',       wing: 'world', face: 'N', d: 'همه‌ی وسیله‌های کشورهای کمونیستی، کنار هم', s: 'بتن نمایان و طرح‌های ساخت‌گرا', a: 'معماری دوره‌ی کمونیستی: بتن نمایان، ستون‌های سنگین، طرح‌های هندسی ساخت‌گرا و پرچم‌های قرمز.' },
@@ -522,7 +556,20 @@ const R = {
   fresh:   { n: 12, name: 'خط زمان',       wing: 'pub',   face: 'W', d: 'همه‌ی وسیله‌هایی که سالشون معلومه، از قدیمی‌ترین تا جدیدترین', s: 'سال‌ها میلادی‌ان؛ از دیوار شمالی شروع کن و از راست به چپ برو', a: 'اینجا وسیله‌های همه‌ی تالارها کنار هم و به ترتیب سال چیده شدن، از سکه‌ی قاجاری حدود ۱۸۷۵ تا اسکناس‌های سوری ۲۰۲۱. این‌جوری می‌بینی هم‌زمان با هر اتفاق توی ایران، توی چین و شوروی و اروپا چه پولی دست مردم بود. روی هر وسیله کلیک کنی، اطلاعاتش باز میشه؛ از فهرست وسیله‌ها هم می‌تونی بری سراغ جای اصلیش.' },
   cinema:  { n: 0,  name: 'سالن نمایش',    wing: 'pub' },
   cafe:    { n: 0,  name: 'کافه',          wing: 'pub' },
+  irbank:  { n: 5,  name: 'بانک ملی ایران', wing: 'iran', d: 'اسکناس‌ها و سکه‌های دوره‌ی جمهوری اسلامی، و پک یادبود «باهم برای ایران»', s: 'سنگ تراورتن، کاشی فیروزه‌ای و چوب گردو', a: 'بخشی از تالار جمهوری اسلامی که از یه دروازه‌ی سنگی با آرم بانک ملی ایران واردش میشی. روی دیوار شمالی روی اسکناس‌ها و روی دیوار جنوبی پشتشون؛ سکه‌ها توی چهار میز شیشه‌ای، هر دو طرفشون؛ وسط سالن جعبه‌ی پک یادبود که روش بزنی دفترهاش بیرون میان.' },
+  print:   { n: 5,  name: 'چاپخونه',       wing: 'iran', d: 'مجله‌ها، روزنامه‌ها و کتاب‌های درسی دوره‌ی جمهوری اسلامی', s: 'آجر، چوب و یه دستگاه چاپ قدیمی', a: 'اتاقکی توی تالار جمهوری اسلامی با آرم دفتر امور چاپ وزارت فرهنگ و ارشاد اسلامی. روی دیوارها جلد مجله‌های تهران مصور و سپید و سیاه، هفته‌نامه‌ی گل‌آقا، روزنامه‌ی کیهان و دو تا کتاب درسی؛ روی هر کدوم بزنی، پشتش رو هم می‌بینی.' },
   bank:    { n: 4,  name: 'بانک ملی',      wing: 'iran',  d: 'همه‌ی اسکناس‌ها و سکه‌های دوره‌ی پهلوی، توی ویترین‌ها', s: 'مرمر، چوب گردو و برنج', a: 'بخشی از تالار پهلوی که از یه دروازه‌ی سنگی با آرم قدیمی بانک ملی ایران واردش میشی. بانک ملی ایران سال ۱۳۰۷ تأسیس شد. اسکناس‌ها روی دیوار روبه‌رو، رو و پشتشون؛ سکه‌ها توی میزهای شیشه‌ای، هر دو طرفشون؛ و دو سکه‌ی یادبود توی ویترین گرد وسط.' }
+};
+const FLAG = {
+  qajar:   { f: 'qajar',   ar: 1.75,  t: 'پرچم دوره‌ی قاجار', d: 'پرچم سه‌رنگ سبز، سفید و سرخ با نشان شیر و خورشید. این شکل سه‌رنگ اواخر دوره‌ی قاجار، بعد از مشروطه، رسمی شد.' },
+  pahlavi: { f: 'pahlavi', ar: 1.75,  t: 'پرچم دوره‌ی پهلوی', d: 'پرچم سه‌رنگ با نشان شیر و خورشید و تاج پهلوی بالای خورشید.' },
+  ir:      { f: 'ir',      ar: 1.75,  t: 'پرچم جمهوری اسلامی ایران', d: 'پرچم سه‌رنگ با نشان «الله» وسطش؛ لبه‌ی رنگ سبز و سرخ ۲۲ بار «الله اکبر» نوشته شده.' },
+  arab:    { f: 'arab',    ar: 1.333, t: 'نشان اتحادیه‌ی عرب', d: 'نشان اتحادیه‌ی عرب روی زمینه‌ی سبز. این اتحادیه سال ۱۹۴۵ میلادی تشکیل شد.' },
+  afg:     { f: 'af',      ar: 1.5,   t: 'پرچم افغانستان', d: 'پرچم سه‌رنگ مشکی، سرخ و سبز افغانستان با نشان محراب و منبر وسطش.' },
+  comm:    { f: 'comm',    ar: 2,     t: 'نشان کمونیسم', d: 'داس و چکش و ستاره روی زمینه‌ی سرخ؛ نماد کشورها و جنبش‌های کمونیستی.' },
+  usa:     { f: 'us',      ar: 1.9,   t: 'پرچم آمریکا', d: 'پرچم ستاره‌ها و راه‌راه‌ها: ۵۰ ستاره برای ۵۰ ایالت و ۱۳ راه برای ۱۳ مستعمره‌ی اول.' },
+  eu:      { f: 'eu',      ar: 1.5,   t: 'پرچم اتحادیه‌ی اروپا', d: 'حلقه‌ای از ۱۲ ستاره‌ی طلایی روی زمینه‌ی آبی.' },
+  china:   { f: 'cn',      ar: 1.5,   t: 'پرچم چین', d: 'پرچم جمهوری خلق چین: یه ستاره‌ی بزرگ و چهار ستاره‌ی کوچیک روی زمینه‌ی سرخ.' }
 };
 const HALLS = ['qajar', 'pahlavi', 'ir', 'arab', 'afg', 'comm', 'usa', 'eu', 'china', 'fresh'];
 /* ---------- the user's items (cut out from their photos) ---------- */
@@ -630,7 +677,86 @@ const IT = {
   fake_medal2:   { dir: 'eu', n: 'مدال هیتلر (فیک)', c: 'بدل ساخت جدید، به سبک آلمان نازی', y: '', coin: 1, fake: 1, d: 'یه بدل تازه‌سازه دیگه. روی یک طرف چهره‌ی هیتلر و نوشته‌ی «رهبر ملت آلمان»؛ روی طرف دیگه صلیب شکسته، یه شعار حزب نازی و تاریخ ۳۰ ژانویه‌ی ۱۹۳۳، روزی که هیتلر صدراعظم آلمان شد.' },
   us_st_kennedy: { dir: 'usa', n: 'تمبر جان اف. کندی', c: 'آلمان غربی، به یاد رئیس‌جمهور آمریکا', y: '۱۹۶۴', ar: 0.893, single: 1, caps: ['تمبر'], d: 'تمبر ۴۰ فنیگی که آلمان غربی ۲۱ نوامبر ۱۹۶۴، اولین سالگرد ترور جان اف. کندی، رئیس‌جمهور آمریکا، منتشر کرد. بالاش نوشته «جان اف. کندی، درگذشته‌ی ۲۲ نوامبر ۱۹۶۳». کندی چند ماه قبل از مرگش توی برلین غربی سخنرانی معروف «من یه برلینی‌ام» رو کرده بود.' },
   fi_50c_2000:   { dir: 'eu', n: 'سکه‌ی ۵۰ سنتی یورو', c: 'فنلاند', y: '۲۰۰۰', coin: 1, d: 'شیر نشان ملی فنلاند با شمشیر روی یک طرف؛ نقشه‌ی اروپا روی طرف دیگه، که روی همه‌ی سکه‌های ۵۰ سنتی یورو یکیه.' },
-  c20_asian: { dir: 'pahl', n: 'سکه‌ی یادبود بازی‌های آسیایی', c: 'ایران، دوره‌ی پهلوی', y: '', coin: 1, back: 'c10r', d: 'سکه‌ی یادبود ۲۰ ریالی هفتمین دوره‌ی بازی‌های آسیایی تهران، با شعار «Ever Onward» (همیشه رو به جلو) روی یک طرف و چهره‌ی محمدرضا شاه روی طرف دیگه.' }
+  c20_asian: { dir: 'pahl', n: 'سکه‌ی یادبود بازی‌های آسیایی', c: 'ایران، دوره‌ی پهلوی', y: '', coin: 1, back: 'c10r', d: 'سکه‌ی یادبود ۲۰ ریالی هفتمین دوره‌ی بازی‌های آسیایی تهران، با شعار «Ever Onward» (همیشه رو به جلو) روی یک طرف و چهره‌ی محمدرضا شاه روی طرف دیگه.' },
+  /* the Islamic Republic hall's Bank Melli room, memorial pack and printing house */
+  n100_mdr: { dir: 'iri', n: 'اسکناس ۱۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۶۰', ar: 2.041, d: 'روی جلو تصویر آیت‌الله سید حسن مدرس؛ روی پشت ساختمان مجلس شورای اسلامی.' },
+  n100_rz: { dir: 'iri', n: 'اسکناس ۱۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۶۰', ar: 2.087, d: 'از اولین اسکناس‌های جمهوری اسلامی. روی جلو حرم امام رضا در مشهد؛ روی پشت هم بنای حرم.' },
+  n200: { dir: 'iri', n: 'اسکناس ۲۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۶۰', ar: 2.098, d: 'روی جلو یه مسجد تاریخی با گنبد کاشی و دو مناره‌ی بلند؛ روی پشت صحنه‌ی کار کشاورزها.' },
+  n500_jm: { dir: 'iri', n: 'اسکناس ۵۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۶۰', ar: 2.143, d: 'روی جلو نماز جمعه؛ روی پشت سردر دانشگاه تهران.' },
+  n500_60: { dir: 'iri', n: 'اسکناس ۵۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'سال‌های اول انقلاب', ar: 2.124, d: 'از اولین اسکناس‌های بعد از انقلاب که هنوز اسم «بانک مرکزی ایران» روشونه. روی پشت دو جانور بالدار رو‌به‌روی هم، از نقش‌های ایران باستان.' },
+  n1000: { dir: 'iri', n: 'اسکناس ۱۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 2.087, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت قبة‌الصخره در بیت‌المقدس.' },
+  n2000_65: { dir: 'iri', n: 'اسکناس ۲۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۶۰', ar: 2.076, d: 'روی جلو جمعیتی از مردم جلوی یه بنای مذهبی؛ روی پشت کعبه.' },
+  n2000: { dir: 'iri', n: 'اسکناس ۲۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۸۰', ar: 2.174, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت کعبه در مکه.' },
+  n5000_om: { dir: 'iri', n: 'اسکناس ۵۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '', ar: 1.997, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت ماهواره‌ی امید، موشک ماهواره‌بر و کره‌ی زمین. ماهواره‌ی امید بهمن ۱۳۸۷ پرتاب شد.' },
+  n5000_sf: { dir: 'iri', n: 'اسکناس ۵۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '', ar: 2.162, d: 'روی جلو تصویر آیت‌الله خمینی با یه نشان سبز؛ روی پشت یه کاسه و یه بشقاب سفالی قدیمی ایرانی.' },
+  n5000_gl: { dir: 'iri', n: 'اسکناس ۵۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 2.158, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت گل‌ها و پرنده‌ها.' },
+  n1t: { dir: 'iri', n: 'اسکناس ۱۰۰۰۰ ریالی (۱ تومانی)', c: 'جمهوری اسلامی ایران', y: '', ar: 2.321, d: 'از سری جدید که عدد تومانی‌شون درشت چاپ شده. روی جلو تصویر آیت‌الله خمینی؛ روی پشت برج گنبد قابوس.' },
+  n10000_n: { dir: 'iri', n: 'اسکناس ۱۰۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '', ar: 2.083, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت یه آرامگاه گنبددار و ستون‌دار.' },
+  n10000_dm: { dir: 'iri', n: 'اسکناس ۱۰۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 2.139, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت کوه دماوند.' },
+  n20000_nj: { dir: 'iri', n: 'اسکناس ۲۰۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۸۰', ar: 2.174, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت میدان نقش جهان اصفهان.' },
+  n20000_ab: { dir: 'iri', n: 'اسکناس ۲۰۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '', ar: 2.151, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت بادگیرهای خانه‌ی آقازاده در ابرکوه.' },
+  n5t: { dir: 'iri', n: 'اسکناس ۵۰۰۰۰ ریالی (۵ تومانی)', c: 'جمهوری اسلامی ایران', y: '', ar: 2.321, d: 'از سری جدید با عدد تومانی درشت. روی جلو تصویر آیت‌الله خمینی؛ روی پشت آرامگاه حافظ در شیراز.' },
+  n50000: { dir: 'iri', n: 'اسکناس ۵۰۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۸۰', ar: 2.268, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت نقشه‌ی ایران با نماد اتم و یه خوشنویسی درباره‌ی علم.' },
+  n10t: { dir: 'iri', n: 'اسکناس ۱۰۰۰۰۰ ریالی (۱۰ تومانی)', c: 'جمهوری اسلامی ایران', y: '', ar: 2.294, d: 'از سری جدید با عدد تومانی درشت. روی جلو تصویر آیت‌الله خمینی؛ روی پشت آرامگاه سعدی در شیراز و شعر «بنی‌آدم اعضای یکدیگرند».' },
+  n100000: { dir: 'iri', n: 'اسکناس ۱۰۰۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۸۰', ar: 2.273, d: 'روی جلو تصویر آیت‌الله خمینی؛ روی پشت آرامگاه سعدی در شیراز.' },
+  ch500000: { dir: 'iri', n: 'ایران‌چک ۵۰۰۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۸۰', ar: 2.277, d: 'ایران‌چک‌ها رو بانک مرکزی به‌جای اسکناس‌های درشت منتشر می‌کرد. روی جلو حرم امام رضا در مشهد.' },
+  c50r_84: { dir: 'iri', n: 'سکه‌ی ۵۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۸۴', coin: 1, d: 'یه طرف عدد ۵۰ میون شاخه‌ها؛ طرف دیگه بارگاه حضرت معصومه در قم.' },
+  c5r_7x: { dir: 'iri', n: 'سکه‌ی ۵ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', coin: 1, d: 'یه طرف عدد ۵؛ طرف دیگه آرامگاه حافظ در شیراز.' },
+  c10r_7x: { dir: 'iri', n: 'سکه‌ی ۱۰ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', coin: 1, d: 'یه طرف عدد ۱۰؛ طرف دیگه آرامگاه فردوسی در توس.' },
+  c50r_88: { dir: 'iri', n: 'سکه‌ی ۵۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۸۸', coin: 1, single: 1, d: 'فقط یه طرفش عکاسی شده: عدد ۵۰ میون شاخه‌ها.' },
+  c1r_6x: { dir: 'iri', n: 'سکه‌ی ۱ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۶۰', coin: 1, single: 1, d: 'فقط یه طرفش عکاسی شده: «جمهوری اسلامی ایران، یک ریال» میون حلقه‌ی گل.' },
+  c20r_dfm: { dir: 'iri', n: 'سکه‌ی ۲۰ ریالی یادبود', c: 'جمهوری اسلامی ایران', y: '۱۳۶۸', coin: 1, d: 'یادبود هشت سال دفاع مقدس (۱۳۵۹ تا ۱۳۶۷).' },
+  c1000r_88: { dir: 'iri', n: 'سکه‌ی ۱۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۸۸', coin: 1, d: 'یه طرف کوه دماوند و عدد ۱۰۰۰؛ طرف دیگه پل خواجوی اصفهان.' },
+  c2r_6x: { dir: 'iri', n: 'سکه‌ی ۲ ریالی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۶۰', coin: 1, d: 'یه طرف عدد ۲ میون شاخه‌ها؛ طرف دیگه «جمهوری اسلامی ایران، دو ریال».' },
+  c2000r_89: { dir: 'iri', n: 'سکه‌ی ۲۰۰۰ ریالی یادبود', c: 'جمهوری اسلامی ایران', y: '۱۳۸۹', coin: 1, d: 'یادبود پنجاهمین سال بانک مرکزی (۱۳۳۹ تا ۱۳۸۹)، با تصویر بارگاه امام رضا.' },
+  c50r_82: { dir: 'iri', n: 'سکه‌ی ۵۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۸۲', coin: 1, d: 'یه طرف عدد ۵۰؛ طرف دیگه بارگاه حضرت معصومه در قم.' },
+  c50r_69: { dir: 'iri', n: 'سکه‌ی ۵۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۶۹', coin: 1, d: 'یه طرف نقشه‌ی ایران با شعار «استقلال، آزادی، جمهوری اسلامی»؛ طرف دیگه عدد ۵۰ با چرخ‌دنده، دکل نفت و خوشه‌ی گندم.' },
+  c50r_61: { dir: 'iri', n: 'سکه‌ی ۵۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۶۱', coin: 1, d: 'همون طرح نقشه‌ی ایران، از نسخه‌ی برنزی‌رنگ قدیمی‌تر.' },
+  c500r_85: { dir: 'iri', n: 'سکه‌ی ۵۰۰ ریالی دوفلزی', c: 'جمهوری اسلامی ایران', y: '۱۳۸۵', coin: 1, d: 'یه طرف عدد ۵۰۰؛ طرف دیگه نقش گل و پرنده.' },
+  c500r_84: { dir: 'iri', n: 'سکه‌ی ۵۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۸۴', coin: 1, d: 'یه طرف عدد ۵۰۰؛ طرف دیگه نقش گل و پرنده.' },
+  c5r_67: { dir: 'iri', n: 'سکه‌ی ۵ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۶۷', coin: 1, d: 'یه طرف عدد ۵؛ طرف دیگه «جمهوری اسلامی ایران، پنج ریال».' },
+  c5000r_rz: { dir: 'iri', n: 'سکه‌ی ۵۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۹۲', coin: 1, d: 'یه طرف عدد ۵۰۰۰؛ طرف دیگه بارگاه امام رضا در مشهد.' },
+  c10r_qds: { dir: 'iri', n: 'سکه‌ی ۱۰ ریالی یادبود', c: 'جمهوری اسلامی ایران', y: '۱۳۶۱', coin: 1, d: 'یه طرف کعبه با نوشته‌ی انگلیسی «ای مسلمانان متحد شوید»؛ طرف دیگه قبة‌الصخره در بیت‌المقدس.' },
+  c10r_58: { dir: 'iri', n: 'سکه‌ی ۱۰ ریالی یادبود', c: 'جمهوری اسلامی ایران', y: '۱۳۵۸', coin: 1, d: 'یادبود اولین سالگرد انقلاب (۲۲ بهمن)، با نقش گل لاله.' },
+  c5000r_mz: { dir: 'iri', n: 'سکه‌ی ۵۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۹۲', coin: 1, d: 'یه طرف عدد ۵۰۰۰؛ طرف دیگه بارگاه حضرت معصومه در قم.' },
+  c100r_82: { dir: 'iri', n: 'سکه‌ی ۱۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۸۲', coin: 1, d: 'یه طرف عدد ۱۰۰؛ طرف دیگه بارگاه امام رضا در مشهد.' },
+  c10r_61: { dir: 'iri', n: 'سکه‌ی ۱۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۶۱', coin: 1, d: 'یه طرف عدد ۱۰؛ طرف دیگه «جمهوری اسلامی ایران، ده ریال».' },
+  c250r_7x: { dir: 'iri', n: 'سکه‌ی ۲۵۰ ریالی دوفلزی', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', coin: 1, d: 'حلقه‌ی بیرونی زرد و وسط سفید؛ یه طرف عدد ۲۵۰ و طرف دیگه نقش گل.' },
+  c20r_59: { dir: 'iri', n: 'سکه‌ی ۲۰ ریالی', c: 'جمهوری اسلامی ایران', y: '۱۳۵۹', coin: 1, d: 'یه طرف عدد ۲۰؛ طرف دیگه «جمهوری اسلامی ایران، بیست ریال».' },
+  c20r_hj: { dir: 'iri', n: 'سکه‌ی ۲۰ ریالی یادبود', c: 'جمهوری اسلامی ایران', y: 'سال‌های اول انقلاب', coin: 1, d: 'سکه‌ی یادبود با نقش اسلیمی؛ دورتادورش نوشته داره.' },
+  coinpack: { dir: 'iri', n: 'پک سکه‌ی ۱۰۰۰ ریالی', c: 'جمهوری اسلامی ایران', y: '', ar: 0.554, caps: ['یه طرف کارت', 'طرف دیگه'], d: 'یه کارت هدیه که یه سکه‌ی ۱۰۰۰ ریالی توش جاسازی شده؛ رو و پشت سکه از دو طرف کارت دیده میشه.' },
+  nb_box: { dir: 'pack', n: 'پک یادبود «باهم برای ایران»', c: 'جمهوری اسلامی ایران', y: '', ar: 0.801, caps: ['جلوی جعبه', 'پشت جعبه'], d: 'جعبه‌ی یادبودی با نشان بانک ملی ایران که توش هفت تا دفتر هست. روی کناره‌ی جعبه نوشته «به یاد کودکان شهید مدرسه‌ی شجره‌ی طیبه‌ی میناب». روی جعبه بزنی، دفترها برات بیرون میان.' },
+  nb1: { dir: 'pack', n: 'دفتر ۱ از ۷', c: 'پک یادبود «باهم برای ایران»', y: '', ar: 0.731, d: 'روی جلد: بچه‌ها با پرچم ایران، روی نقشه‌ی ایران.' },
+  nb2: { dir: 'pack', n: 'دفتر ۲ از ۷', c: 'پک یادبود «باهم برای ایران»', y: '', ar: 0.735, d: 'روی جلد: نقشه‌ی ایران با آدم‌هایی در لباس‌های محلی.' },
+  nb3: { dir: 'pack', n: 'دفتر ۳ از ۷', c: 'پک یادبود «باهم برای ایران»', y: '', ar: 0.728, d: 'روی جلد: بچه‌ها با پرچم زیر آسمون پرستاره.' },
+  nb4: { dir: 'pack', n: 'دفتر ۴ از ۷', c: 'پک یادبود «باهم برای ایران»', y: '', ar: 0.729, d: 'روی جلد: یه ماشین سبز پر از بچه با پرچم.' },
+  nb5: { dir: 'pack', n: 'دفتر ۵ از ۷', c: 'پک یادبود «باهم برای ایران»', y: '', ar: 0.728, d: 'روی جلد: یه طرح شلوغ و رنگی از بچه‌ها و پرچم‌ها.' },
+  nb6: { dir: 'pack', n: 'دفتر ۶ از ۷', c: 'پک یادبود «باهم برای ایران»', y: '', ar: 0.728, d: 'روی جلد: همون طرح شلوغ، با رنگ‌های دیگه.' },
+  nb7: { dir: 'pack', n: 'دفتر ۷ از ۷', c: 'پک یادبود «باهم برای ایران»', y: '', ar: 0.735, d: 'روی جلد: یه کامیون پر از بچه و بادکنک.' },
+  tb_adab3: { dir: 'print', n: 'کتاب ادبیات فارسی ۳', c: 'جمهوری اسلامی ایران', y: '۱۳۸۱', ar: 0.733, book: 1, d: 'کتاب درسی سال سوم دبیرستان. پشت جلد قیمتش نوشته شده: ۳۰۰۰ ریال.' },
+  tb_riazi5: { dir: 'print', n: 'کتاب ریاضی پنجم دبستان', c: 'جمهوری اسلامی ایران', y: '', ar: 0.718, book: 1, d: 'کتاب درسی ریاضی کلاس پنجم با جلدی به طرح فرش.' },
+  tmx1: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: '۱۸ خرداد ۱۳۵۸', ar: 0.818, d: 'شماره‌ی ۲۰، قیمت ۵۰ ریال. تیتر جلد: «زد و خوردهای خونین خرمشهر».' },
+  tmx2: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: 'اردیبهشت ۱۳۵۸', ar: 0.774, d: 'قیمت ۵۰ ریال. پشت جلد عکسی از تشییع جنازه‌ی سرلشکر قرنی.' },
+  tmx3: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: '۱۳۵۸', ar: 0.756, d: 'قیمت ۵۰ ریال. پشت جلد آگهی هواپیمایی پاکستان (PIA) با تیتر «مستقیم به لندن».' },
+  tmx4: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: '۱۰ فروردین ۱۳۵۸', ar: 0.766, d: 'قیمت ۵۰ ریال. تیتر جلد درباره‌ی همه‌پرسی جمهوری اسلامی.' },
+  tmx5: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: '۴ خرداد ۱۳۵۸', ar: 0.822, d: 'شماره‌ی ۱۸، قیمت ۵۰ ریال. تیتر جلد: «غول استبداد». پشت جلد آگهی ساعت سیکو.' },
+  tmx6: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: '۲۴ فروردین ۱۳۵۸', ar: 0.77, d: 'شماره‌ی ۱۲، قیمت ۵۰ ریال. پشت جلد آگهی ساعت اوریس.' },
+  tmx7: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: '۲۱ اردیبهشت ۱۳۵۸', ar: 0.854, d: 'شماره‌ی ۱۶. پشت جلد آگهی روزنامه‌ی تازه‌ی «بامداد».' },
+  tmx8: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: '۱۳۵۸', ar: 0.789, d: 'قیمت ۵۰ ریال. پشت جلد آگهی تلویزیون رنگی.' },
+  tmx9: { dir: 'print', n: 'مجله‌ی تهران مصور', c: 'جمهوری اسلامی ایران', y: '۱۳۵۷', ar: 0.772, d: 'قیمت ۵۰ ریال. روی جلد پرتره‌ای که صورتش سفید شده؛ پشت جلد آگهی نوشابه‌ی سون‌آپ.' },
+  ss1116: { dir: 'print', n: 'مجله‌ی سپید و سیاه', c: 'جمهوری اسلامی ایران', y: '۵ مرداد ۱۳۵۸', ar: 0.733, d: 'شماره‌ی ۱۱۱۶، قیمت ۵۰ ریال. پشت جلد آگهی حشره‌کش شل‌توکس.' },
+  ga1: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.715, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت.' },
+  ga2: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.77, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت.' },
+  ga3: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.748, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت.' },
+  ga4: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.766, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت.' },
+  ga5: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.713, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت.' },
+  ga6: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.764, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت.' },
+  ga7: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.71, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت. این شماره به مناسبت آغاز سال نو میلادیه.' },
+  ga8: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.772, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت.' },
+  ga9: { dir: 'print', n: 'هفته‌نامه‌ی گل‌آقا', c: 'جمهوری اسلامی ایران', y: 'دهه‌ی ۱۳۷۰', ar: 0.763, d: 'هفته‌نامه‌ی طنزی که کیومرث صابری فومنی (گل‌آقا) از سال ۱۳۶۹ منتشرش می‌کرد؛ جلد و پشت جلدش کاریکاتورهای رنگی داشت.' },
+  ky1: { dir: 'print', n: 'روزنامه‌ی کیهان', c: 'جمهوری اسلامی ایران', y: '۲۸ بهمن ۱۳۵۷', ar: 1.463, d: 'چاپ سوم، قیمت ۱۵ ریال؛ چند روز بعد از انقلاب. تیتر اولش خبر اعدام ۲۱ نفر از نظامی‌های دوره‌ی پهلویه.' },
+  ky2: { dir: 'print', n: 'روزنامه‌ی کیهان', c: 'جمهوری اسلامی ایران', y: '۷ اسفند ۱۳۵۷', ar: 1.444, d: 'قیمت ۱۵ ریال. تیتر اول: «شرکت نظامیان در احزاب و انتخابات».' },
+  ky3: { dir: 'print', n: 'روزنامه‌ی کیهان', c: 'جمهوری اسلامی ایران', y: 'سال‌های جنگ', ar: 1.517, d: 'شماره‌ی روز جهانی قدس، مال سال‌های جنگ ایران و عراق؛ تیتر اولش پیام آیت‌الله خمینی به مناسبت این روزه.' },
 };
 const small = src => src.replace(/^items\/([^/]+)\//, 'items/$1/sm/');
 const imgOf = (id, side) => `items/${IT[id].dir || 'comm'}/${side === 'b' ? (IT[id].back ? IT[id].back + '_f' : id + '_b') : (IT[id].front || id + '_f')}.webp`;
@@ -688,6 +814,16 @@ const ITEMS = {
   qajar: { frames: {}, cases: { 0: 'qj_100d' } },
   afg: { frames: { 1: ['af_1000'], 2: ['af_10000'] }, cases: {} },
   atrium: { garden: ['ru_40r_1917', 'gy_20d', 'medal_ali'] },
+  irbank: {
+    notes: ['n100_mdr',  'n100_rz',  'n200',  'n500_jm',  'n500_60',  'n1000',  'n2000_65',  'n2000',  'n5000_om',  'n5000_sf',  'n5000_gl',  'n1t',  'n10000_n',  'n10000_dm',  'n20000_nj',  'n20000_ab',  'n5t',  'n50000',  'n10t',  'n100000',  'ch500000'],
+    coins: ['c50r_84',  'c5r_7x',  'c10r_7x',  'c50r_88',  'c1r_6x',  'c20r_dfm',  'c1000r_88',  'c2r_6x',  'c2000r_89',  'c50r_82',  'c50r_69',  'c50r_61',  'c500r_85',  'c500r_84',  'c5r_67',  'c5000r_rz',  'c10r_qds',  'c10r_58',  'c5000r_mz',  'c100r_82',  'c10r_61',  'c250r_7x',  'c20r_59',  'c20r_hj'],
+    feature: ['nb_box', 'coinpack']
+  },
+  print: {
+    north: ['tmx4', 'tmx6', 'tmx2', 'tmx7', 'tmx5', 'tmx1', 'tmx3', 'tmx8', 'tmx9', 'ss1116'],
+    east: ['ga1', 'ga2', 'ga3', 'ga4', 'ga5', 'ga6', 'ga7', 'ga8', 'ga9'],
+    south: ['ky1', 'ky2', 'ky3', 'tb_adab3', 'tb_riazi5']
+  },
   /* the Bank Melli section of the Pahlavi hall: every Pahlavi-era note and coin */
   bank: {
     notes: ['n20', 'n50a', 'n50b', 'n100_2535'],
@@ -695,10 +831,10 @@ const ITEMS = {
     feature: ['c20_2535', 'c20_asian']
   }
 };
-const itemCount = k => { const m = ITEMS[k]; if (!m) return 0; return new Set([...Object.values(m.frames || {}).flat(), ...Object.values(m.cases || {}).flat(), ...(m.notes || []), ...(m.coins || []), ...(m.feature || []), ...(m.stamps || []), ...(m.garden || [])]).size; };
+const itemCount = k => { const m = ITEMS[k]; if (!m) return 0; return new Set([...Object.values(m.frames || {}).flat(), ...Object.values(m.cases || {}).flat(), ...(m.notes || []), ...(m.coins || []), ...(m.feature || []), ...(m.stamps || []), ...(m.garden || []), ...(m.north || []), ...(m.east || []), ...(m.south || [])]).size; };
 const DOORS = new Set([
   'lobby|atrium', 'atrium|qajar', 'qajar|pahlavi', 'pahlavi|ir', 'ir|arab', 'arab|afg',
-  'afg|comm', 'comm|usa', 'usa|eu', 'eu|fresh', 'fresh|lobby', 'lobby|cinema', 'atrium|arab', 'atrium|comm', 'eu|china', 'pahlavi|bank', 'fresh|cafe', 'china|cafe'
+  'afg|comm', 'comm|usa', 'usa|eu', 'eu|fresh', 'fresh|lobby', 'lobby|cinema', 'atrium|arab', 'atrium|comm', 'eu|china', 'pahlavi|bank', 'fresh|cafe', 'china|cafe', 'ir|irbank', 'irbank|print'
 ].map(p => p.split('|').sort().join('|')));
 const GCOLS = Math.max(...G.map(row => row.length));
 const cellAt = (c, r) => (r < 0 || r >= G.length || c < 0 || c >= G[r].length) ? null : G[r][c];
@@ -709,20 +845,20 @@ const POS = {}, CELLS = {};
 G.forEach((row, r) => row.forEach((k, c) => { if (!k) return; (CELLS[k] = CELLS[k] || []).push({ c, r }); if (k !== 'atrium' && !POS[k]) POS[k] = { c, r }; }));
 const cellCenter = (c, r) => ({ x: (c - 1.5) * S, z: (r - 1.5) * S });
 const center = k => { const cs = CELLS[k]; return { x: cs.reduce((a, q) => a + (q.c - 1.5) * S, 0) / cs.length, z: cs.reduce((a, q) => a + (q.r - 1.5) * S, 0) / cs.length }; };
-const musicKey = k => k === 'bank' ? 'pahlavi' : (k === 'cafe' || k === 'fresh') ? 'atrium' : k;
+const musicKey = k => k === 'bank' ? 'pahlavi' : (k === 'irbank' || k === 'print') ? 'ir' : (k === 'cafe' || k === 'fresh') ? 'atrium' : k;
 /* the timeline hall: every item whose year is known (Gregorian; ~ = about) */
 const TL = [
   ['qj_100d', 1875, 1], ['de_100m_1908', 1908], ['de_1000m_1910', 1910], ['ru_40r_1917', 1917], ['de_st_hitler1938', 1938], ['de_st_hitler1939', 1939],
   ['uk_3d_1952', 1952], ['de_st_monalisa', 1952], ['cn_5fen_1953', 1953], ['r3_1961', 1961], ['r5_1961', 1961], ['r10_1961', 1961], ['r50_1961', 1961],
   ['us_st_kennedy', 1964], ['uk_6d_1965', 1965], ['ruble1967', 1967], ['c10r', 1969], ['de_st_gandhi', 1969], ['ruble1970', 1970], ['math1350', 1971],
-  ['c_mrs51', 1972], ['c20_asian', 1974], ['c20_fao2', 1975], ['c_iq10', 1975], ['n100_2535', 1976], ['c20_2535', 1976], ['de_1dm_1977', 1977], ['de_2pf_1977', 1977],
-  ['cp_hunan_1jin78', 1978], ['cp_hunan_5jin78', 1978], ['cp_hlj_1jin78', 1978], ['cp_hlj_5jin78', 1978], ['cn_1jiao_1980', 1980], ['cp_gz_10jin80', 1980],
-  ['c_iq500', 1982], ['uk_1p_1988', 1988], ['us_25c_1989', 1989], ['cp_shashi_15kg89', 1989], ['tr_1000l_1990', 1990],
+  ['c_mrs51', 1972], ['c20_asian', 1974], ['c20_fao2', 1975], ['c_iq10', 1975], ['n100_2535', 1976], ['c20_2535', 1976], ['de_1dm_1977', 1977], ['de_2pf_1977', 1977], ['ky1', 1979], ['ky2', 1979], ['tmx4', 1979], ['tmx6', 1979], ['tmx7', 1979], ['tmx5', 1979], ['tmx1', 1979], ['ss1116', 1979],
+  ['cp_hunan_1jin78', 1978], ['cp_hunan_5jin78', 1978], ['cp_hlj_1jin78', 1978], ['cp_hlj_5jin78', 1978], ['cn_1jiao_1980', 1980], ['c10r_58', 1980], ['c20r_59', 1980], ['cp_gz_10jin80', 1980],
+  ['c_iq500', 1982], ['c50r_61', 1982], ['c10r_61', 1982], ['c10r_qds', 1982], ['uk_1p_1988', 1988], ['c5r_67', 1988], ['c20r_dfm', 1989], ['us_25c_1989', 1989], ['cp_shashi_15kg89', 1989], ['tr_1000l_1990', 1990], ['c50r_69', 1990],
   ['r10_1991', 1991], ['r100_1991', 1991], ['r200_1991', 1991], ['sy5', 1991], ['c_sy1', 1991], ['r1000', 1992], ['de_1pf_1992', 1992], ['c_bh10', 1992], ['cp_zjk_1000g92', 1992],
   ['ru_1000r_1993', 1993], ['af_10000', 1993], ['cp_benxi_rice94', 1994], ['iq250', 1995], ['cp_benxi_rice95', 1995], ['cp_benxi_oil95', 1995], ['cp_benxi_flour96', 1996], ['cp_benxi_grain96', 1996],
-  ['ru_1r_1998', 1998], ['cn_1yuan_1999', 1999], ['us_5c_2000', 2000], ['fi_50c_2000', 2000], ['us_5c_2011', 2011], ['us_10c_2012', 2012], ['iq1000', 2013],
+  ['ru_1r_1998', 1998], ['cn_1yuan_1999', 1999], ['us_5c_2000', 2000], ['fi_50c_2000', 2000], ['tb_adab3', 2002], ['c50r_82', 2003], ['c100r_82', 2003], ['c50r_84', 2005], ['c500r_84', 2005], ['c500r_85', 2006], ['c50r_88', 2009], ['c1000r_88', 2009], ['c2000r_89', 2010], ['us_5c_2011', 2011], ['us_10c_2012', 2012], ['iq1000', 2013], ['c5000r_rz', 2013], ['c5000r_mz', 2013],
   ['c_ae25', 2018], ['sy2000', 2018], ['iq500', 2018], ['sy5000', 2019], ['sy50', 2021], ['sy100', 2021], ['sy200', 2021]
-].filter(([id]) => IT[id]);
+].filter(([id]) => IT[id]).sort((a, b) => a[1] - b[1]);
 /* each hall's board shows a map of that government's land */
 const MAPS = {
   qajar: [['#C9A45C', 'ایران امروز'], ['#7A6846', 'قفقاز؛ در جنگ با روسیه از دست رفت (۱۸۱۳ و ۱۸۲۸)']],
@@ -1321,6 +1457,8 @@ const main = async () => {
     lobby: { wallM: M(TX.woodPanel), wsu: 1 / 2, wsv: 1 / 2, dado: { h: 1.0, m: M(TX.wainscot), su: 0.5, sv: 1 }, cornice: M(TX.wood), floorM: M(TX.marble), fsu: 0.5, ceilM: M(coffer('#4a2f1b', '#7a5434', '#9a6d45')), csu: 1 / 4 },
     atrium: { wallM: M(TX.woodPanel), wsu: 1 / 2, wsv: 1 / 2, dado: { h: 1.1, m: M(TX.wainscot), su: 0.5, sv: 1.1 }, cornice: M(TX.wood), floorM: M(flags(186, 172, 146)), fsu: 1 / 3 },
     cinema: { wallM: C(0x2a2230), floorM: C(0x1d2028), ceilM: C(0x15131a) },
+    irbank: { wallM: M(TX.travertine), wsu: 0.5, wsv: 0.5, dado: { h: 1.0, m: PH(TX.girih), su: 0.5, sv: 0.5 }, frieze: { h: 0.34, m: PH(TX.muqarnas) }, floorM: M(TX.marble), fsu: 1, ceilM: M(coffer('#16404f', '#2f8ca3', '#e3f1f4')), csu: 1 / 4 },
+    print: { wallM: M(TX.redBrick), wsu: 1 / 2, wsv: 1 / 2, dado: { h: 1.0, m: M(TX.wainscot), su: 0.5, sv: 1 }, cornice: M(TX.wood), floorM: M(TX.oak), fsu: 0.5, ceilM: M(TX.wood), csu: 0.5 },
     cafe: { wallM: M(TX.redBrick), wsu: 1 / 2, wsv: 1 / 2, dado: { h: 1.0, m: M(TX.wainscot), su: 0.5, sv: 1 }, cornice: M(TX.wood), floorM: M(TX.oak), fsu: 0.5, ceilM: M(TX.wood), csu: 0.5 },
     bank: { wallM: M(TX.bankWall), wsu: 1 / 3, wsv: 1 / 3, dado: { h: 1.05, m: PH(TX.greenMarble, { shininess: 90 }), su: 1 / 2, sv: 1 / 2 }, frieze: { h: 0.5, m: M(TX.persepolis) }, floorM: M(TX.marble), fsu: 1, ceilM: M(coffer('#6e5a3a', '#c9a45c', '#eadbb4')), csu: 1 / 4 }
   };
@@ -1377,18 +1515,18 @@ const main = async () => {
   const off = T / 2 + 0.06, sy = (DH + H) / 2;
   const gateM = M(TX.gstone);
   const GW = 2.8, GH = 3.3, GP = 0.42;   // opening width and height, pillar width
-  const gateway = (g, plaque) => {
+  const gateway = (g, plaque) => {   // plaque: picture of the emblem above the opening, or nothing
     for (const sx of [-1, 1]) gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(GP, GH, 0.5), gateM), sx * (GW + GP) / 2, GH / 2, 0.25);
     gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(GW + 2 * GP, 0.42, 0.55), gateM), 0, GH + 0.21, 0.275);
     if (plaque) {
-      const t = loader.load('items/pahl/bmi_stone.webp'); t.anisotropy = maxAniso;
+      const t = loader.load(plaque); t.anisotropy = maxAniso;
       gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 0.2), [gateM, gateM, gateM, gateM, M(t), gateM]), 0, GH + 0.25 + 0.6, 0.46);
     }
   };
   for (const d of doors) {
-    if (d.a === 'pahlavi' && d.b === 'bank') {
-      gateway(wallGroup(center('pahlavi'), 'E', d.mid - center('pahlavi').z, 0), true);
-      gateway(wallGroup(center('bank'), 'W', center('bank').z - d.mid, 0), false);
+    if ((d.a === 'pahlavi' && d.b === 'bank') || (d.a === 'ir' && d.b === 'irbank')) {
+      gateway(wallGroup(center(d.a), 'E', d.mid - center(d.a).z, 0), d.b === 'bank' ? 'items/pahl/bmi_stone.webp' : 'items/iri/bmi_iri.webp');
+      gateway(wallGroup(center(d.b), 'W', center(d.b).z - d.mid, 0), null);
       for (const sz of [-1, 1]) {   // stone sides and head inside the wall, so the passage is all stone
         addBox(T + 0.02, GH, (D - GW) / 2, d.fixed, GH / 2, d.mid + sz * (D + GW) / 4, gateM, true);
         boxes.push({ x0: d.fixed - T / 2 - 0.5, x1: d.fixed + T / 2 + 0.5, z0: d.mid + (sz > 0 ? GW / 2 : -GW / 2 - GP), z1: d.mid + (sz > 0 ? GW / 2 + GP : -GW / 2) });
@@ -1527,7 +1665,7 @@ const main = async () => {
     const frameM = C(st.frame);
     const nc = niche(st.niche), fy = st.niche === 'step' ? 1.93 : (st.niche === 'flat' || st.niche === 'pediment') ? 2.0 : 2.05;
     let n = 0, ci = 0;
-    const keepEmpty = k === 'ir', timeline = k === 'fresh';
+    const keepEmpty = false, timeline = k === 'fresh';
     for (const { c, r } of CELLS[k]) {
     const p = cellCenter(c, r);
     const winDir = st.win ? ['N', 'E', 'S', 'W'].find(d => neighbor(c, r, d) === null) : null;
@@ -1618,7 +1756,7 @@ const main = async () => {
       txt(x, R[k].name, R[k].name.length > 9 ? (leg ? 76 : 104) : (leg ? 104 : 128), 800, '#F2EAD8', cx, 228);
       x.font = `400 ${leg ? 34 : 44}px ${FF}`; x.fillStyle = '#C4B9A2'; const n1 = wrapN(x, R[k].d, cx, 330, tw, leg ? 48 : 58);
       x.font = `700 ${leg ? 31 : 38}px ${FF}`; x.fillStyle = wg.col; wrapN(x, R[k].s, cx, 330 + n1 * (leg ? 48 : 58) + 46, tw, 44);
-      txt(x, k === 'fresh' ? `${fa(TL.length)} وسیله روی خط زمان` : itemCount(k) ? `${fa(itemCount(k))} وسیله توی این تالار` : 'قاب‌ها و ویترین‌ها منتظر وسیله‌هاتن', 32, 500, '#C4B9A2', cx, h - 56);
+      txt(x, k === 'fresh' ? `${fa(TL.length)} وسیله روی خط زمان` : k === 'ir' ? `${fa(itemCount('irbank') + itemCount('print'))} وسیله توی بانک ملی ایران و چاپخونه` : itemCount(k) ? `${fa(itemCount(k))} وسیله توی این تالار` : 'قاب‌ها و ویترین‌ها منتظر وسیله‌هاتن', 32, 500, '#C4B9A2', cx, h - 56);
       if (leg) {
         // legend under the map, one entry per line
         x.font = `600 24px ${FF}`; x.textBaseline = 'middle'; x.direction = 'rtl'; x.textAlign = 'right';
@@ -1828,7 +1966,7 @@ const main = async () => {
       gAdd(sg.g, new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.025, 0.06), lineM), mid, BAND - 0.12, 0.035);
     }
     const yearTex = {}, yt = (y, approx) => yearTex[y] || (yearTex[y] = basic(tex(256, 96, (x, w, h) => { x.fillStyle = '#2b2620'; x.fillRect(0, 0, w, h); txt(x, (approx ? '~' : '') + fa(y), 58, 800, '#E7C982', w / 2, h / 2 + 3); })));
-    let prevYear = null;
+    let prevYear = null, lastLab = -9;
     const wallSpan = {};
     TL.forEach(([id, year, approx], i) => {
       let d = (i + 0.5) * step, sg = segs[0];
@@ -1836,8 +1974,9 @@ const main = async () => {
       const a = sg.a0 - d, it = IT[id], up = i % 2 === 0;
       (wallSpan[sg.dir] = wallSpan[sg.dir] || []).push(year);
       let geo, w, h;
-      if (it.coin) { const r = 0.2 * (it.cs || 1); geo = new THREE.CircleGeometry(r, 40); w = h = 2 * r; }
-      else { w = 0.8; h = w / it.ar; if (h > 0.56) { h = 0.56; w = h * it.ar; } geo = new THREE.PlaneGeometry(w, h); }
+      const room = Math.min(0.8, 2 * step - 0.1);
+      if (it.coin) { const r = Math.min(0.2 * (it.cs || 1), room / 2); geo = new THREE.CircleGeometry(r, 40); w = h = 2 * r; }
+      else { w = room; h = w / it.ar; if (h > 0.56) { h = 0.56; w = h * it.ar; } geo = new THREE.PlaneGeometry(w, h); }
       const cy = up ? BAND + 0.2 + 0.08 + h / 2 + 0.06 : BAND - 0.2 - 0.08 - h / 2 - 0.06;
       gAdd(sg.g, new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, h + 0.08, 0.02), plateM), a, cy, 0.02);
       const m = gAdd(sg.g, new THREE.Mesh(geo, itemMat(imgOf(id, 'f'))), a, cy, 0.035);
@@ -1845,7 +1984,8 @@ const main = async () => {
       // a short stem from the band to the item
       const sy = up ? BAND + 0.13 : BAND - 0.13, ey = up ? cy - h / 2 - 0.04 : cy + h / 2 + 0.04;
       gAdd(sg.g, new THREE.Mesh(new THREE.BoxGeometry(0.02, Math.abs(ey - sy), 0.02), lineM), a, (sy + ey) / 2, 0.03);
-      if (year !== prevYear) gAdd(sg.g, new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.15), yt(year, approx)), a, BAND, 0.058);
+      const gd = (i + 0.5) * step;
+      if (year !== prevYear && gd - lastLab > 0.42) { gAdd(sg.g, new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.15), yt(year, approx)), a, BAND, 0.058); lastLab = gd; }
       prevYear = year;
     });
     // a heading on each wall with its span of years
@@ -1986,6 +2126,258 @@ const main = async () => {
     EXTRA.chandelier(B);
   }
 
+  /* ---- a short caption plate: name on top, date under it ---- */
+  const capCache2 = {};
+  const capPlate = (id, w, h, bg) => capCache2[id + '|' + w] || (capCache2[id + '|' + w] = basic(tex(Math.min(900, Math.round(80 * w / h)), 80, (x, cw, ch) => {
+    const it = IT[id], nm = it.n.replace(/^(اسکناس|سکه‌ی|مجله‌ی|روزنامه‌ی|هفته‌نامه‌ی) /, '');
+    x.fillStyle = bg || '#14212a'; x.fillRect(0, 0, cw, ch); x.strokeStyle = '#c9a45c'; x.lineWidth = 4; x.strokeRect(2, 2, cw - 4, ch - 4);
+    const fs = Math.min(30, (cw - 20) / Math.max(4, nm.length) * 1.7);
+    txt(x, nm, fs, 800, '#F2EAD8', cw / 2, it.y ? 28 : ch / 2);
+    if (it.y) txt(x, it.y, Math.min(22, fs * 0.8), 600, '#E7C982', cw / 2, 60);
+  })));
+  const roomBoard = (g, k, y, count) => {
+    const wg = W[R[k].wing];
+    const bt = tex(1024, 576, (x, w, h) => {
+      x.fillStyle = '#1C1914'; x.fillRect(0, 0, w, h); x.fillStyle = wg.col; x.fillRect(0, 0, w, 96);
+      txt(x, wg.name + ' · تالار ' + fa(R.ir.n) + ' · ' + R.ir.name, 44, 800, '#14120E', w / 2, 50);
+      txt(x, R[k].name, 100, 800, '#F2EAD8', w / 2, 200);
+      x.font = `400 36px ${FF}`; x.fillStyle = '#C4B9A2'; wrap(x, R[k].d, w / 2, 300, w - 140, 50);
+      txt(x, R[k].s, 32, 700, wg.col, w / 2, 440);
+      txt(x, `${fa(count)} وسیله توی این بخش`, 30, 500, '#C4B9A2', w / 2, h - 50);
+      x.strokeStyle = wg.col; x.lineWidth = 8; x.strokeRect(4, 4, w - 8, h - 8);
+    });
+    gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.62, 0.06), darkWoodM), 0, y, 0.03);
+    addSpot(gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.4625), basic(bt)), 0, y, 0.065), { room: k, kind: 'board' });
+  };
+  const labelStrip = (g, s, w, y) => gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.15), basic(tex(1024, 154, (x, cw, ch) => {
+    x.fillStyle = '#1a1712'; x.fillRect(0, 0, cw, ch); x.strokeStyle = '#c9a45c'; x.lineWidth = 6; x.strokeRect(4, 4, cw - 8, ch - 8);
+    txt(x, s, 58, 800, '#E7C982', cw / 2, ch / 2 + 3);
+  }))), 0, y, 0.05);
+
+  /* ---- Bank Melli of the Islamic Republic: notes on two walls (fronts and backs), coins in four desk cases, the memorial pack in the middle ---- */
+  {
+    const B = center('irbank'), BI = ITEMS.irbank;
+    const walnut = PH(TX.wood, { color: 0x6b4428, shininess: 40 }), brass = goldM;
+    const velvetB = C(0x14304a), glow = new THREE.MeshBasicMaterial({ color: 0xfff1cf });
+    /* notes: a long walnut cabinet on the north wall shows the fronts, the same on the south wall shows the backs */
+    const CW = 10.9, PER = 7, NROWS = [3.02, 2.2, 1.38], nstep = (CW - 0.5) / PER;
+    const noteWall = (dir, side, title) => {
+      const g = wallGroup(B, dir, 0, 0);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(CW, 0.85, 0.5), walnut), 0, 0.425, 0.25);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(CW + 0.1, 0.05, 0.54), brass), 0, 0.875, 0.27);
+      gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(CW - 0.3, 2.7), velvetB), 0, 2.22, 0.03);
+      for (const sx of [-1, 1]) gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.8, 0.45), walnut), sx * (CW - 0.15) / 2, 2.3, 0.225);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(CW, 0.16, 0.45), walnut), 0, 3.66, 0.225);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(CW + 0.2, 0.12, 0.56), walnut), 0, 3.8, 0.27);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(CW - 0.4, 0.03, 0.05), glow), 0, 3.55, 0.4);
+      gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(CW - 0.3, 2.7), glassMat), 0, 2.22, 0.44);
+      labelStrip(g, title, 3.2, 4.2);
+      BI.notes.forEach((id, j) => {
+        const it = IT[id], row = Math.floor(j / PER), col = j % PER, x = ((PER - 1) / 2 - col) * nstep;   // the first note on the right
+        let w = nstep - 0.2, h = w / it.ar; if (h > 0.6) { h = 0.6; w = h * it.ar; }
+        const y = NROWS[row];
+        addSpot(gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(w, h), itemMat(imgOf(id, side))), x, y + 0.06, 0.05), { room: 'irbank', kind: 'item', id });
+        gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.11), capPlate(id, 1.0, 0.11)), x, y - 0.32, 0.05);
+      });
+    };
+    noteWall('N', 'f', 'اسکناس‌ها · روی جلو');
+    noteWall('S', 'b', 'اسکناس‌ها · روی پشت');
+    boxes.push({ x0: B.x - CW / 2, x1: B.x + CW / 2, z0: B.z - SURF - 0.2, z1: B.z - SURF + 0.55 });
+    boxes.push({ x0: B.x - CW / 2, x1: B.x + CW / 2, z0: B.z + SURF - 0.55, z1: B.z + SURF + 0.2 });
+
+    /* coins: four desk cases with a sloping glass top; each coin's face above and its back below */
+    const L = 4.1, DD = 0.95, al = Math.atan(0.34 / 0.88), ca = Math.cos(al), sa = Math.sin(al);
+    const onBed = (m, x, s, lift) => { m.position.set(x, 0.86 + s * sa + ca * lift, 0.44 - s * ca + sa * lift); m.rotation.x = -Math.PI / 2 + al; return m; };
+    const sideGeo = (() => {
+      const g = new THREE.ExtrudeGeometry(toShape([[-0.475, 0.8], [0.475, 0.8], [0.475, 0.98], [-0.475, 0.98 + 0.95 * Math.tan(al)]].map(([z, y]) => [-z, y])), { depth: 0.05, bevelEnabled: false });
+      g.rotateY(Math.PI / 2); return g;
+    })();
+    const bedM = C(0x13283c), disc = new THREE.CircleGeometry(0.135, 48);
+    const desk = (ids, cx, cz, ry) => {
+      const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = ry; scene.add(g);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(L, 0.8, DD), walnut), 0, 0.4, 0);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(L + 0.06, 0.04, DD + 0.06), brass), 0, 0.81, 0);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(L, 0.55, 0.04), walnut), 0, 1.075, -0.455);
+      for (const sx of [-1, 1]) { const sd = new THREE.Mesh(sideGeo, walnut); sd.position.x = sx * L / 2 - (sx > 0 ? 0.05 : 0); g.add(sd); }
+      g.add(onBed(new THREE.Mesh(new THREE.PlaneGeometry(L - 0.1, 0.88 / ca), bedM), 0, 0.44 / ca, 0));
+      const gl = new THREE.Mesh(new THREE.PlaneGeometry(L, 0.95 / ca), glassMat); gl.position.set(0, (1.96 + 0.95 * Math.tan(al)) / 2, 0); gl.rotation.x = -Math.PI / 2 + al; g.add(gl);
+      gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(L, 0.18), glassMat), 0, 0.89, 0.476);
+      gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(L, 0.04, 0.04), brass), 0, 0.98, 0.475);
+      const slot = (L - 0.2) / ids.length;
+      ids.forEach((id, j) => {
+        const it = IT[id], x = (ids.length - 1) / 2 * slot - j * slot;   // the first coin on the right
+        const fm = onBed(new THREE.Mesh(disc, itemMat(imgOf(id, 'f'))), x, it.single ? 0.55 : 0.7, 0.006); g.add(fm); addSpot(fm, { room: 'irbank', kind: 'item', id });
+        if (!it.single) { const bm = onBed(new THREE.Mesh(disc, itemMat(imgOf(id, 'b'))), x, 0.38, 0.006); g.add(bm); addSpot(bm, { room: 'irbank', kind: 'item', id }); }
+        g.add(onBed(new THREE.Mesh(new THREE.PlaneGeometry(Math.min(0.6, slot - 0.04), 0.11), capPlate(id, Math.min(0.6, slot - 0.04), 0.11)), x, 0.11, 0.004));
+      });
+      boxes.push({ x0: cx - L / 2, x1: cx + L / 2, z0: cz - DD / 2, z1: cz + DD / 2 });
+    };
+    const per = Math.ceil(BI.coins.length / 4), part = n => BI.coins.slice(n * per, n * per + per);
+    desk(part(0), B.x + 2.45, B.z - 2.35, 0);
+    desk(part(1), B.x - 2.45, B.z - 2.35, 0);
+    desk(part(2), B.x - 2.45, B.z + 2.35, Math.PI);
+    desk(part(3), B.x + 2.45, B.z + 2.35, Math.PI);
+
+    /* the memorial pack turns slowly in a glass case in the middle; tap it and its notebooks come out */
+    addBox(1.1, 0.9, 1.1, B.x, 0.45, B.z, walnut, true);
+    addBox(1.16, 0.05, 1.16, B.x, 0.925, B.z, brass);
+    addBox(0.98, 1.25, 0.98, B.x, 1.58, B.z, glassMat);
+    addBox(1.04, 0.06, 1.04, B.x, 2.23, B.z, brass);
+    const ld = src => { const t = loader.load(small(src)); t.anisotropy = maxAniso; return new THREE.MeshLambertMaterial({ map: t }); };
+    const bh = 0.84, bw = bh * IT.nb_box.ar, bd = bh * 0.312, topM = C(0xbfe0ef);
+    const bx = new THREE.Group(); bx.position.set(B.x, 1.46, B.z); bx.rotation.y = 0.5; scene.add(bx);
+    bx.add(new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), [ld('items/pack/nb_side_f.webp'), ld('items/pack/nb_side_b.webp'), topM, topM, ld(imgOf('nb_box', 'f')), ld(imgOf('nb_box', 'b'))]));
+    spinners.push(bx);
+    addSpot(mesh(new THREE.BoxGeometry(1.0, 1.3, 1.0), new THREE.MeshBasicMaterial({ visible: false }), B.x, 1.58, B.z), { room: 'irbank', kind: 'item', id: 'nb_box', pack: true });
+    const packSign = basic(tex(640, 200, (x, w, h) => {
+      x.fillStyle = '#14212a'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9a45c'; x.lineWidth = 6; x.strokeRect(4, 4, w - 8, h - 8);
+      txt(x, 'پک یادبود «باهم برای ایران»', 40, 800, '#F2EAD8', w / 2, 70); txt(x, 'روی جعبه بزن تا دفترهاش بیرون بیان', 30, 600, '#E7C982', w / 2, 140);
+    }));
+    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; plane(0.9, 0.28, packSign, B.x + Math.sin(a) * 0.556, 0.62, B.z + Math.cos(a) * 0.556, a); }
+
+    /* east wall: the room's board under the bank's emblem, the printing-house sign and a cash machine */
+    const eb = wallGroup(B, 'E', -3.7, 0), emb = loader.load('items/iri/bmi_iri.webp'); emb.anisotropy = maxAniso;
+    gAdd(eb, new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 0.08), brass), 0, 3.62, 0.04);
+    gAdd(eb, new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.36), basic(emb)), 0, 3.62, 0.085);
+    roomBoard(eb, 'irbank', 1.75, itemCount('irbank'));
+    const es = wallGroup(B, 'E', 2.55, 0), ersh = loader.load('items/iri/ershad.webp'); ersh.anisotropy = maxAniso;
+    gAdd(es, new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.92, 0.06), darkWoodM), 0, 2.45, 0.03);
+    gAdd(es, new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.78), basic(ersh)), 0, 2.45, 0.065);
+    gAdd(es, new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.24), basic(tex(640, 120, (x, w, h) => { x.fillStyle = '#1a1712'; x.fillRect(0, 0, w, h); txt(x, '← چاپخونه', 58, 800, '#E7C982', w / 2, h / 2 + 3); }))), 0, 1.78, 0.04);
+    const atm = wallGroup(B, 'E', 4.6, 0), atmM = PH(null, { color: 0x2f3a44, shininess: 50 });
+    gAdd(atm, new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.75, 0.55), atmM), 0, 0.875, 0.275);
+    gAdd(atm, new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.3, 0.6), C(0x1f6f86)), 0, 1.9, 0.3);
+    gAdd(atm, new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.22), basic(tex(512, 128, (x, w, h) => { x.fillStyle = '#1f6f86'; x.fillRect(0, 0, w, h); txt(x, 'خودپرداز', 64, 800, '#ffffff', w / 2, h / 2 + 3); }))), 0, 1.9, 0.605);
+    gAdd(atm, new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.36), basic(tex(400, 288, (x, w, h) => {
+      const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0d4f6b'); gr.addColorStop(1, '#06273a'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
+      txt(x, 'بانک ملی ایران', 40, 800, '#ffffff', w / 2, 80); txt(x, 'لطفاً کارت خود را', 30, 500, '#cfe9f5', w / 2, 160); txt(x, 'وارد کنید', 30, 500, '#cfe9f5', w / 2, 205);
+    }))), 0, 1.36, 0.556);
+    gAdd(atm, new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.08), C(0x9aa3ab)), 0, 1.02, 0.58).rotation.x = -0.5;
+    gAdd(atm, new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.03, 0.03), C(0x111111)), 0, 0.78, 0.56);
+    boxes.push({ x0: B.x + SURF - 0.6, x1: B.x + SURF, z0: B.z + 4.6 - 0.45, z1: B.z + 4.6 + 0.45 });
+
+    /* west wall: the coin pack in a frame, and a round steel vault door */
+    const wp2 = wallGroup(B, 'W', 3.7, 0), it0 = IT.coinpack, ph = 1.25, pw = ph * it0.ar;
+    gAdd(wp2, new THREE.Mesh(new THREE.BoxGeometry(pw + 0.24, ph + 0.24, 0.06), walnut), 0, 1.95, 0.03);
+    gAdd(wp2, new THREE.Mesh(new THREE.PlaneGeometry(pw + 0.12, ph + 0.12), velvetB), 0, 1.95, 0.062);
+    addSpot(gAdd(wp2, new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), itemMat(imgOf('coinpack', 'f'))), 0, 1.95, 0.07), { room: 'irbank', kind: 'item', id: 'coinpack' });
+    gAdd(wp2, new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.11), capPlate('coinpack', 0.9, 0.11)), 0, 1.95 - ph / 2 - 0.22, 0.04);
+    const vg = wallGroup(B, 'W', -3.7, 0), steel = PH(null, { color: 0x8d949c, shininess: 110, specular: 0xdddddd }), steelDk = PH(null, { color: 0x5b6168, shininess: 80 });
+    gAdd(vg, new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.7, 0.08), steelDk), 0, 1.6, 0.04);
+    const door = gAdd(vg, new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.22, 48), steel), 0, 1.6, 0.16); door.rotation.x = Math.PI / 2;
+    const ring = gAdd(vg, new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.06, 10, 48), steelDk), 0, 1.6, 0.18);
+    const wheel = gAdd(vg, new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.035, 8, 32), steelDk), 0, 1.6, 0.33);
+    for (let k = 0; k < 3; k++) gAdd(vg, new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.05, 0.05), steelDk), 0, 1.6, 0.33).rotation.z = k * Math.PI / 3;
+    gAdd(vg, new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.2, 16), steel), 0, 1.6, 0.3).rotation.x = Math.PI / 2;
+    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; gAdd(vg, new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.06, 10), steelDk), Math.cos(a) * 0.86, 1.6 + Math.sin(a) * 0.86, 0.29).rotation.x = Math.PI / 2; }
+    labelStrip(vg, 'خزانه', 1.4, 3.25);
+  }
+
+  /* ---- the printing house: magazines, newspapers and textbooks on the walls, an old press in the middle ---- */
+  {
+    const Q = center('print'), PR = ITEMS.print, frameM2 = PH(TX.darkWood, { shininess: 30 });
+    const hang = (dir, ids, y, maxH, span) => {
+      const g = wallGroup(Q, dir, 0, 0), n = ids.length, step = span / n;
+      ids.forEach((id, j) => {
+        const it = IT[id], x = ((n - 1) / 2 - j) * step;   // the first one on the right
+        let h = maxH, w = h * it.ar; if (w > step - 0.22) { w = step - 0.22; h = w / it.ar; }
+        gAdd(g, new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.05), frameM2), x, y, 0.025);
+        addSpot(gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(w, h), itemMat(imgOf(id, 'f'))), x, y, 0.056), { room: 'print', kind: 'item', id });
+        const cw = Math.min(step - 0.08, 1.1);
+        gAdd(g, new THREE.Mesh(new THREE.PlaneGeometry(cw, 0.13), capPlate(id, cw, 0.13, '#1a1712')), x, y - h / 2 - 0.2, 0.03);
+      });
+      return g;
+    };
+    labelStrip(hang('N', PR.north, 2.05, 1.05, 10.9), 'مجله‌ها · سال‌های ۱۳۵۷ و ۱۳۵۸', 3.6, 3.35);
+    labelStrip(hang('E', PR.east, 2.05, 1.15, 10.9), 'هفته‌نامه‌ی طنز گل‌آقا', 3.2, 3.4);
+    /* south wall: the three newspapers big, then the two textbooks */
+    const sg = wallGroup(Q, 'S', 0, 0);
+    [['ky1', 3.95], ['ky2', 2.1], ['ky3', 0.25], ['tb_adab3', -1.6], ['tb_riazi5', -2.75]].forEach(([id, x]) => {
+      const it = IT[id], paper = it.ar > 1.2; let h = paper ? 1.1 : 1.05, w = h * it.ar;
+      if (paper && w > 1.7) { w = 1.7; h = w / it.ar; }
+      gAdd(sg, new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.05), frameM2), x, 2.05, 0.025);
+      addSpot(gAdd(sg, new THREE.Mesh(new THREE.PlaneGeometry(w, h), itemMat(imgOf(id, 'f'))), x, 2.05, 0.056), { room: 'print', kind: 'item', id });
+      const cw = paper ? 1.3 : 1.0;
+      gAdd(sg, new THREE.Mesh(new THREE.PlaneGeometry(cw, 0.13), capPlate(id, cw, 0.13, '#1a1712')), x, 2.05 - h / 2 - 0.2, 0.03);
+    });
+    labelStrip(sg, 'روزنامه‌ی کیهان و کتاب‌های درسی', 3.6, 3.35);
+    /* a stack of paper rolls in the corner */
+    const paperM = C(0xefe7d4), coreM = C(0x8a6a44);
+    for (const [dz, dy] of [[-0.33, 0.32], [0.33, 0.32], [0, 0.9]]) {
+      const r = cyl(0.32, 0.32, 1.1, 24, paperM, Q.x + 3.75, dy, Q.z + 5.0 + dz); r.rotation.z = Math.PI / 2;
+      const c = cyl(0.08, 0.08, 1.12, 12, coreM, Q.x + 3.75, dy, Q.z + 5.0 + dz); c.rotation.z = Math.PI / 2;
+    }
+    boxes.push({ x0: Q.x + 3.15, x1: Q.x + 4.35, z0: Q.z + 4.3, z1: Q.z + 5.85 });
+
+    /* west wall: the board under the Ministry of Culture's printing office emblem, and a type case */
+    const wb = wallGroup(Q, 'W', 3.7, 0), ersh = loader.load('items/iri/ershad.webp'); ersh.anisotropy = maxAniso;
+    gAdd(wb, new THREE.Mesh(new THREE.BoxGeometry(1.76, 1.1, 0.06), frameM2), 0, 3.55, 0.03);
+    gAdd(wb, new THREE.Mesh(new THREE.PlaneGeometry(1.62, 0.97), basic(ersh)), 0, 3.55, 0.065);
+    roomBoard(wb, 'print', 1.75, itemCount('print'));
+    const tc = wallGroup(Q, 'W', -3.7, 0), caseTex = tex(512, 256, (x, w, h) => {
+      x.fillStyle = '#5a3a22'; x.fillRect(0, 0, w, h);
+      const letters = 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی۰۱۲۳۴۵۶۷۸۹';
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 14; c++) {
+        const cw = w / 14, ch = h / 6; x.fillStyle = '#2a1a0e'; x.fillRect(c * cw + 3, r * ch + 3, cw - 6, ch - 6);
+        txt(x, letters[(r * 14 + c) % letters.length], 22, 700, '#9aa0a8', c * cw + cw / 2, r * ch + ch / 2 + 2);
+      }
+    });
+    gAdd(tc, new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.95, 0.6), frameM2), 0, 0.475, 0.3);
+    const top = gAdd(tc, new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.62), M(caseTex)), 0, 1.06, 0.33); top.rotation.x = -Math.PI / 2 + 0.35;
+    gAdd(tc, new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.3, 0.06), frameM2), 0, 1.1, 0.03);
+    labelStrip(tc, 'حروف سربی', 1.4, 1.75);
+    boxes.push({ x0: Q.x - SURF, x1: Q.x - SURF + 0.65, z0: Q.z + 3.7 - 1.2, z1: Q.z + 3.7 + 1.2 });
+
+    /* an old platen press with a turning flywheel */
+    const ironP = PH(null, { color: 0x2b2d31, shininess: 60, specular: 0x444444 }), steel = PH(null, { color: 0x9aa0a8, shininess: 90 });
+    const pg = new THREE.Group(); pg.position.set(Q.x, 0, Q.z); pg.rotation.y = Math.PI / 2; scene.add(pg);
+    gAdd(pg, new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.32, 1.1), ironP), 0, 0.16, 0);
+    for (const sx of [-1, 1]) gAdd(pg, new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.35, 0.9), ironP), sx * 0.62, 0.98, 0);
+    gAdd(pg, new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 0.8), steel), 0, 1.05, 0);
+    gAdd(pg, new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.2, 0.32), ironP), 0, 1.72, -0.18);
+    for (const [y, z] of [[1.4, 0.18], [1.5, 0.02], [1.4, -0.14]]) gAdd(pg, new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.12, 16), C(0x151515)), 0, y, z).rotation.z = Math.PI / 2;
+    const inkD = gAdd(pg, new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 32), steel), 0, 1.86, 0.12); inkD.rotation.x = 0.35;
+    const sheet = gAdd(pg, new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.42), itemMat(imgOf('ky2', 'f'))), 0, 1.1, 0.02); sheet.rotation.x = -Math.PI / 2;
+    const feed = gAdd(pg, new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.04, 0.5), C(0x6b4a2e)), 0, 1.15, 0.7); feed.rotation.x = 0.25;
+    gAdd(pg, new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.12, 0.42), C(0xf2ecdc)), 0, 1.24, 0.72).rotation.x = 0.25;
+    const wo = new THREE.Group(); wo.position.set(0.86, 1.0, 0); wo.rotation.z = Math.PI / 2; pg.add(wo);
+    const wi = new THREE.Group(); wo.add(wi); spinners.push(wi);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.055, 10, 40), ironP); rim.rotation.x = Math.PI / 2; wi.add(rim);
+    for (let k = 0; k < 6; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.04, 0.05), ironP); sp.rotation.y = k * Math.PI / 6; wi.add(sp); }
+    wi.add(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.2, 16), steel));
+    const pl = tex(640, 128, (x, w, h) => { x.fillStyle = '#1a1712'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9a45c'; x.lineWidth = 5; x.strokeRect(3, 3, w - 6, h - 6); txt(x, 'دستگاه چاپ قدیمی', 54, 800, '#E7C982', w / 2, h / 2 + 3); });
+    gAdd(pg, new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.18), basic(pl)), 0, 0.17, 0.556);
+    gAdd(pg, new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.18), basic(pl)), 0, 0.17, -0.556).rotation.y = Math.PI;
+    boxes.push({ x0: Q.x - 0.65, x1: Q.x + 0.65, z0: Q.z - 1.05, z1: Q.z + 1.05 });
+  }
+
+  /* ---- each government's flag on a pole beside its hall board; it waves gently ---- */
+  const waving = [];
+  for (const k of HALLS) {
+    const fk = FLAG[k]; if (!fk) continue;
+    const p = center(k), ry = faceRot[R[k].face], along = ry === 0 || ry === Math.PI;
+    // beside the board's end and a step in front of it, so the walk between doors stays clear
+    const px = p.x + (along ? 2.05 : 0) + Math.sin(ry) * 0.85, pz = p.z + (along ? 0 : 2.05) + Math.cos(ry) * 0.85;
+    cyl(0.16, 0.2, 0.12, 20, goldM, px, 0.06, pz);
+    cyl(0.03, 0.04, 3.7, 10, goldM, px, 1.85, pz);
+    mesh(new THREE.SphereGeometry(0.07, 14, 10), goldM, px, 3.74, pz);
+    const t = loader.load('items/flags/' + fk.f + '.webp'); t.anisotropy = maxAniso;
+    const fw = 1.45, fh = fw / fk.ar, geo = new THREE.PlaneGeometry(fw, fh, 18, 6); geo.translate(fw / 2 + 0.03, 0, 0);
+    const fm = mesh(geo, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide }), px, 3.58 - fh / 2, pz);
+    fm.rotation.y = along ? 0 : -Math.PI / 2;
+    addSpot(fm, { room: k, kind: 'flag' });
+    solid(px, pz, 0.2);
+    waving.push({ m: fm, w: fw, base: geo.attributes.position.array.slice(), c: new THREE.Vector3(px, 3, pz), ph: Math.random() * 6 });
+  }
+  const waveFlags = tm => {
+    for (const f of waving) {
+      if (camera.position.distanceToSquared(f.c) > 576) continue;
+      const pos = f.m.geometry.attributes.position, b = f.base;
+      for (let i = 0; i < pos.count; i++) { const x = b[i * 3], u = x / f.w; pos.setZ(i, (Math.sin(x * 4.2 - tm * 3.1 + f.ph) * 0.075 + Math.sin(b[i * 3 + 1] * 3.5 + tm * 2.2) * 0.02) * u); }
+      pos.needsUpdate = true;
+    }
+  };
+
   /* ---- lobby: welcome, wall map, entrance doors, guestbook ---- */
   const L = center('lobby');
   const welcome = tex(1024, 640, (x, w, h) => {
@@ -2072,7 +2464,7 @@ const main = async () => {
   /* counts for the panels */
   const empties = k => spots.filter(s => s.room === k && (s.kind === 'frame' || s.kind === 'case')).length;
   const total = spots.filter(s => s.kind === 'frame' || s.kind === 'case').length;
-  const placed = HALLS.reduce((a, k) => a + itemCount(k), 0) + itemCount('bank') + itemCount('atrium');
+  const placed = HALLS.reduce((a, k) => a + itemCount(k), 0) + itemCount('bank') + itemCount('atrium') + itemCount('irbank') + itemCount('print');
   $('#sub').textContent = `سه بال: ایران، منطقه و جهان؛ ${fa(HALLS.length - 1)} تالار، هر کدوم با معماری خودش، به‌علاوه‌ی تالار خط زمان. ${fa(placed)} وسیله توی موزه‌ست.`;
 
   /* ---------- music: two decks so one hall's song fades into the next ---------- */
@@ -2227,6 +2619,7 @@ const main = async () => {
     if (s.kind === 'seat') { sit(s.seat); return; }
     if (s.kind === 'guestbook') { openGB(); return; }
     if (s.kind === 'item' && !fromGuide && huntCheck(s)) return;
+    if (s.pack && !fromGuide) { openPack(); guideShow(i); return; }
     const k = s.room; let title = '', lines = [], imgs = [], sub = '';
     if (s.kind === 'frame' || s.kind === 'case') {
       title = 'جای خالی';
@@ -2244,8 +2637,10 @@ const main = async () => {
     } else if (s.kind === 'board') {
       const where = HALLS.includes(k) ? 'تالار' : 'بخش', mu = MUSIC[musicKey(k)];
       if (MAPS[k]) imgs = [['items/maps/' + k + '.webp', 'نقشه: ' + MAPS[k].filter(l => l[0] !== 'star').map(l => l[1]).join('، ')]];
-      title = roomTitle(k); lines = k === 'fresh' ? [R[k].d + '.', R[k].a, `${fa(TL.length)} وسیله روی خط زمان هست.`] : [R[k].d + '.', R[k].a, empties(k) ? (itemCount(k) ? `${fa(itemCount(k))} وسیله و ` : '') + `${fa(empties(k))} جای خالی توی این ${where} هست.` : `${fa(itemCount(k))} وسیله توی این ${where} هست.`];
+      title = roomTitle(k); lines = k === 'fresh' ? [R[k].d + '.', R[k].a, `${fa(TL.length)} وسیله روی خط زمان هست.`] : k === 'ir' ? [R[k].d + '.', R[k].a, `${fa(itemCount('irbank'))} وسیله توی بانک ملی ایران و ${fa(itemCount('print'))} وسیله توی چاپخونه هست؛ هر دو از در شرقی این تالار.`] : [R[k].d + '.', R[k].a, empties(k) ? (itemCount(k) ? `${fa(itemCount(k))} وسیله و ` : '') + `${fa(empties(k))} جای خالی توی این ${where} هست.` : `${fa(itemCount(k))} وسیله توی این ${where} هست.`];
       if (mu) lines.push(`آهنگ این ${where}: ${mu.t}${mu.by ? ' (' + mu.by + ')' : ''}`);
+    } else if (s.kind === 'flag') {
+      const f = FLAG[k]; title = f.t; lines = [f.d]; imgs = [['items/flags/' + f.f + '.webp', f.t]]; sub = roomTitle(k);
     } else if (s.kind === 'featured') {
       title = 'وسیله‌ی ویژه'; lines = ['وسط حوض حیاط مرکزی.', 'هر چند وقت یه وسیله‌ی خاص اینجا نمایش داده میشه.'];
     } else {
@@ -2258,7 +2653,7 @@ const main = async () => {
     $('#pt').textContent = title;
     $('#pw').textContent = sub || W[R[k].wing].name || R[k].name; $('#pw').style.color = W[R[k].wing].col;
     $('#pimg').replaceChildren(...imgs.map(([src, cap]) => {
-      const fg = document.createElement('figure'); if ((IT[s.id] && !IT[s.id].coin && IT[s.id].ar > 1.2) || s.kind === 'board' || src.includes('/maps/')) fg.className = 'wide';
+      const fg = document.createElement('figure'); if ((IT[s.id] && !IT[s.id].coin && IT[s.id].ar > 1.2) || s.kind === 'board' || s.kind === 'flag' || src.includes('/maps/')) fg.className = 'wide';
       const im = document.createElement('img'); im.src = src; im.alt = title + ' (' + cap + ')'; im.loading = 'lazy';
       const fc = document.createElement('figcaption'); fc.textContent = cap; fg.append(im, fc); return fg;
     }));
@@ -2621,7 +3016,7 @@ const main = async () => {
   const closeOv = (el, byEsc) => { if (el.hidden) return; el.hidden = true; uiOpen = false; resume(byEsc); };
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    for (const id of ['#cat', '#gb', '#hd']) if (!$(id).hidden) { e.preventDefault(); closeOv($(id), true); return; }
+    for (const id of ['#cat', '#gb', '#hd', '#pk']) if (!$(id).hidden) { e.preventDefault(); closeOv($(id), true); return; }
   });
 
   /* ---------- go and stand in front of an item (used by the catalog) ---------- */
@@ -2889,7 +3284,7 @@ const main = async () => {
     $('#zvflip').hidden = list.length < 2; $('#zvflip').textContent = list.length === 2 ? 'برگردون (پشت و رو)' : 'عکس بعدی';
     zv.hidden = false; zvShow(at || 0); if (!TOUCH) setTimeout(() => $('#zvx').focus(), 0);
   };
-  const closeZoom = () => { if (zv.hidden) return; zv.hidden = true; ZV.ptrs.clear(); zvi.removeAttribute('src'); $('#px').focus(); };
+  const closeZoom = () => { if (zv.hidden) return; zv.hidden = true; ZV.ptrs.clear(); zvi.removeAttribute('src'); (ZV.ret && !ZV.ret.closest('[hidden]') ? ZV.ret : $('#px')).focus(); ZV.ret = null; };
   const zvMid = (x, y) => { const r = zvs.getBoundingClientRect(); return [x - r.left - r.width / 2, y - r.top - r.height / 2]; };
   zvs.addEventListener('pointerdown', e => {
     try { zvs.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
@@ -2941,6 +3336,53 @@ const main = async () => {
     if (it[0].includes('/maps/')) openZoom([it], 0, PTITLE); else openZoom(zoomList(), zoomList().indexOf(it), PTITLE);
   });
   $('#pz').addEventListener('click', () => openZoom(zoomList(), 0, PTITLE));
+
+  /* ---------- the memorial pack: tap the box and its notebooks rise out of it; open one and turn it over ---------- */
+  const NBS = ['nb1', 'nb2', 'nb3', 'nb4', 'nb5', 'nb6', 'nb7'];
+  const PK = { at: 0, side: 'f', busy: false }, pk = $('#pk');
+  $('#pkd').textContent = 'هفت تا دفتر توی این جعبه‌ست. روی هر کدوم بزنی، بزرگ میشه و می‌تونی برش گردونی. روی خود جعبه هم بزنی، از نزدیک می‌بینیش.';
+  $('#pkbox img').src = small(imgOf('nb_box', 'f'));
+  $('#pkl').replaceChildren(...NBS.map((id, i) => {
+    const li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img'), sm = document.createElement('small');
+    b.type = 'button'; b.style.transitionDelay = (120 + i * 85) + 'ms'; im.alt = IT[id].n; im.src = small(imgOf(id, 'f')); sm.textContent = 'دفتر ' + fa(i + 1);
+    b.append(im, sm); li.append(b); b.addEventListener('click', () => showNb(i)); return li;
+  }));
+  const drawNb = () => {
+    const id = NBS[PK.at], it = IT[id];
+    $('#pkimg').src = imgOf(id, PK.side); $('#pkimg').alt = it.n + (PK.side === 'f' ? ' (جلد)' : ' (پشت جلد)');
+    $('#pkn').textContent = `${it.n} · ${PK.side === 'f' ? 'جلد' : 'پشت جلد'} · ${it.d}`;
+  };
+  const showNb = i => { PK.at = (i + NBS.length) % NBS.length; PK.side = 'f'; drawNb(); $('#pkall').hidden = true; $('#pkone').hidden = false; if (!TOUCH) $('#pkturn').focus(); };
+  const showAll = () => {
+    $('#pkone').hidden = true; $('#pkall').hidden = false; pk.classList.remove('open');
+    requestAnimationFrame(() => requestAnimationFrame(() => pk.classList.add('open')));
+  };
+  const turnNb = () => {
+    if (PK.busy) return;
+    const f = $('#pkflip'); PK.side = PK.side === 'f' ? 'b' : 'f';
+    if (calm) { drawNb(); return; }
+    PK.busy = true; f.classList.add('turn'); f.style.transform = 'rotateY(90deg)';
+    setTimeout(() => {
+      f.classList.remove('turn'); f.style.transform = 'rotateY(-90deg)'; drawNb();
+      void f.offsetWidth; f.classList.add('turn'); f.style.transform = 'rotateY(0deg)';
+      setTimeout(() => { f.classList.remove('turn'); f.style.transform = ''; PK.busy = false; }, 230);
+    }, 210);
+  };
+  const openPack = () => { openOv(pk, $('#pkx')); showAll(); };
+  const nbZoom = () => { const id = NBS[PK.at]; ZV.ret = $('#pkturn'); openZoom([[imgOf(id, 'f'), 'جلد'], [imgOf(id, 'b'), 'پشت جلد']], PK.side === 'f' ? 0 : 1, IT[id].n); };
+  $('#pkx').addEventListener('click', () => closeOv(pk, false));
+  $('#pkprev').addEventListener('click', () => showNb(PK.at - 1));
+  $('#pknext').addEventListener('click', () => showNb(PK.at + 1));
+  $('#pkturn').addEventListener('click', turnNb);
+  $('#pkback').addEventListener('click', showAll);
+  $('#pkzoom').addEventListener('click', nbZoom);
+  $('#pkimg').addEventListener('click', nbZoom);
+  $('#pkbox').addEventListener('click', () => { ZV.ret = $('#pkx'); openZoom([[imgOf('nb_box', 'f'), 'جلوی جعبه'], [imgOf('nb_box', 'b'), 'پشت جعبه'], ['items/pack/nb_side_f.webp', 'یه کناره'], ['items/pack/nb_side_b.webp', 'کناره‌ی دیگه']], 0, IT.nb_box.n); });
+  addEventListener('keydown', e => {
+    if (pk.hidden || !zv.hidden || $('#pkone').hidden) return;
+    if (e.code === 'ArrowLeft') { e.preventDefault(); showNb(PK.at + 1); }
+    else if (e.code === 'ArrowRight') { e.preventDefault(); showNb(PK.at - 1); }
+  });
 
   /* ---------- tour guide: one visitor leads, the others follow and see what they open ---------- */
   const guideOK = () => mp.on && parseFloat(mp.sv) >= 1.2;
@@ -3041,6 +3483,7 @@ const main = async () => {
     camera.position.set(P.x, P.seat ? P.seat.eye : EYE, P.z); camera.rotation.y = P.yaw; camera.rotation.x = P.pitch;
     for (const b of bills) b.rotation.y = Math.atan2(P.x - b.position.x, P.z - b.position.z);
     for (const g of spinners) g.rotation.y += dt * 0.6;
+    waveFlags(performance.now() / 1000);
     for (const f of flames) f.s.scale.setScalar(f.b * (0.86 + 0.09 * Math.sin(t * 0.011 + f.ph) + 0.05 * Math.sin(t * 0.029 + f.ph * 3)));
     if (++tick % 3 === 0 && active && !panelOpen) {
       const i = aim();
