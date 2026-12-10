@@ -4,8 +4,8 @@ plugins {
 
 // Raise these only when the app itself (the android folder) changes.
 // New museum content reaches phones online and does not need a new number.
-def appVersionCode = 17
-def appVersionName = '4.2'
+def appVersionCode = 18
+def appVersionName = '4.3'
 
 android {
     namespace 'ir.arshiarm.museum'
